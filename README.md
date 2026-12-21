@@ -53,4 +53,4 @@ python3 -m venv .venv && .venv/bin/pip install markdown
 .venv/bin/python build.py --out docs --publish  # refuses while any placeholder is unfilled
 ```
 
-Domain/contact preparation and exact dashboard steps: [review/DEPLOYMENT.md](review/DEPLOYMENT.md). Hosting remains disabled until the publication gate passes. General contact: hello@provamusic.com; support: support@provamusic.com.
+Domain/contact preparation and exact dashboard steps: [review/DEPLOYMENT.md](review/DEPLOYMENT.md). Hosting remains disabled until the publication gate passes. General contact: hello@provamusic.app; support: support@provamusic.app (the addresses the app and the site use).

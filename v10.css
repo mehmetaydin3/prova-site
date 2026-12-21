@@ -707,7 +707,7 @@ h1 em,h2 em {
 }
 .people-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   border-top:1px solid var(--hair);
   border-bottom:1px solid var(--hair)
 }

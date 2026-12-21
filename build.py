@@ -33,24 +33,34 @@ Email [SUPPORT EMAIL] with your device and a description of what happened.
 
 ## Password reset
 
-Request a password reset from sign-in. Prova emails you a code.
+On the sign-in screen, tap "Forgot your password?". Prova emails you a code; enter it in the app
+to set a new password.
 
 ## Join your teacher
 
-Tap an invite link or enter your teacher's code, then wait for approval.
+Tap the invite link your teacher sent, or tap "I have a class code" on Today and enter the code.
+Your teacher approves the request.
+
+## Practicing on your own
+
+You don't need a teacher to use Prova. Add your own pieces, practice and keep your takes. If you
+join a teacher later, they can see the pieces you added yourself, read only.
 
 ## Privacy and safety
 
-Takes are private unless shared with your teacher. Report and block tools are available in the app.
+Takes are private unless you share them with your teacher. To report a message, long-press it or
+use the ••• menu in the conversation; reports go to the Prova team. Block someone from the same
+menu, and undo it under Profile > Blocked people.
 
-## Beta access
+## Delete your account
 
-The beta is for students 13 and older, on iPhone and iPad through TestFlight.
-Free during the beta. When pricing arrives, teachers pay; students and parents never do.
+Profile > Delete account. It permanently deletes your account and your recordings.
+
+## Who Prova is for
+
+Prova is for musicians aged 13 and up, on iPhone and iPad.
 
 General enquiries: [GENERAL EMAIL].
-
-TODO(founder): confirm support instructions against the current build before publication.
 """
 
 INDEX_MD = """\
@@ -61,6 +71,23 @@ Prova helps music students practise and helps their teachers guide them.
 - [Privacy policy](privacy)
 - [Terms of service](terms)
 - [Support](support)
+"""
+
+POINTER = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova</title>
+<link rel="canonical" href="/">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/">
+</head>
+<body>
+<h1>Prova</h1>
+<p><a href="/">Go to the Prova homepage</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="support.html">Support</a></p>
+</body>
+</html>
 """
 
 DARK = ("--bg:#131019;--text:#F4F2FA;--text2:#ABA6BC;--link:#9992FC;--rule:rgba(244,242,250,.14);"
@@ -150,6 +177,21 @@ def fill(md, values):
     return md, sorted(set(PLACEHOLDER_RE.findall(md)))
 
 
+def publish_refusals(null_values, missing, pages, landing):
+    """Why --publish must refuse, or [] when it may publish. Nothing is written if any reason holds."""
+    reasons = []
+    if null_values:
+        reasons.append("values.json has null values: " + ", ".join(null_values))
+    if missing:
+        reasons.append("placeholders still in the pages: " + ", ".join(sorted(missing)))
+    for name, _, _, body in pages:
+        if name in ("privacy.html", "terms.html", "support.html") and re.search(r"TODO", body):
+            reasons.append(f"{name} contains TODO")
+    if "TODO(founder):" in landing:
+        reasons.append("index.html has founder TODOs")
+    return reasons
+
+
 def render(md):
     out = markdown.markdown(md, extensions=["tables", "sane_lists"], output_format="html")
     return out.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
@@ -166,7 +208,10 @@ def main():
     mode.add_argument("--preview", action="store_true")
     a = ap.parse_args()
 
-    values = {k: v for k, v in json.loads(pathlib.Path(a.values).read_text()).items() if v not in (None, "")}
+    raw_values = json.loads(pathlib.Path(a.values).read_text())
+    # Every value must be filled before publishing, whether or not a page uses it today (audit P0-7).
+    null_values = sorted(k for k, v in raw_values.items() if not k.startswith("_") and v in (None, ""))
+    values = {k: v for k, v in raw_values.items() if v not in (None, "")}
     website = values.get("WEBSITE", "").rstrip("/")
     date = values.get("DATE", "")
     year = date[:4] if re.match(r"\d{4}", date) else "2026"
@@ -184,8 +229,10 @@ def main():
         all_missing |= set(missing)
         pages.append((name, title, desc, render(md)))
 
-    if a.publish and (all_missing or any("TODO(founder):" in body for _, _, _, body in pages) or "TODO(founder):" in (HERE / "index.html").read_text()):
-        sys.exit(f"refusing to publish, unfilled: {', '.join(sorted(all_missing))}; founder TODOs require review")
+    if a.publish:
+        refusals = publish_refusals(null_values, all_missing, pages, (HERE / "index.html").read_text())
+        if refusals:
+            sys.exit("refusing to publish, unfilled: " + "; ".join(refusals))
 
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -212,11 +259,10 @@ def main():
     # Direction A is the marketing entry point. Legal pages retain their
     # placeholder gate; --preview retains the legacy legal-artifact wrapper.
     if not a.preview:
-        landing = (HERE / "index.html").read_text()
-        landing = landing.replace('href="docs/', 'href="')
-        if not a.publish:
-            landing = landing.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-        (out / "index.html").write_text(landing)
+        # The homepage is the repo root's index.html, served at /. The output folder gets a
+        # pointer to it, not a second copy of the homepage (audit P0-11: docs/index.html was an
+        # older homepage with founder TODOs).
+        (out / "index.html").write_text(POINTER)
         for file in ("site.css", "site.js"):
             shutil.copyfile(HERE / file, out / file)
         for directory in ("assets", "shared"):
