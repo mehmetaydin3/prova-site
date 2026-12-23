@@ -788,3 +788,5 @@ html[data-look="color"] .frame.scene .numeral { pointer-events: none; }
 .look-switch a:hover:not([aria-current="true"]) { color: #F4F2FA; }
 
 @media (max-width: 899px) { .look-switch { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); } .look-switch span { display: none; } }
+.frame.scene .tilt { width: 100%; display: flex; justify-content: center; }
+.look-switch a { white-space: nowrap; }
