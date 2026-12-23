@@ -61,7 +61,7 @@ ul { padding: 0; list-style: none; }
   transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
 }
 .nav.is-solid {
-  background: rgba(6, 5, 17, .78);
+  background: rgba(6, 5, 17, .9);
   -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
   box-shadow: 0 1px 0 var(--hairline);
 }
@@ -122,7 +122,7 @@ ul { padding: 0; list-style: none; }
 
 /* ---------- Sections ---------- */
 main > section {
-  position: relative;
+  position: relative; isolation: isolate;
   width: min(100%, calc(var(--max) + 2 * var(--gutter)));
   margin-inline: auto;
   padding: clamp(88px, 13vh, 176px) var(--gutter);
@@ -238,8 +238,10 @@ main > section {
 .frame .iphone     { --w: min(clamp(236px, 26vw, 380px), calc(78svh * 1206 / 2622)); }
 .frame .duo-closed { --w: min(clamp(270px, 32vw, 480px), calc(76svh * 1398 / 2034)); }
 .frame .ipad-p     { --w: min(clamp(290px, 40vw, 600px), calc(76svh * 2064 / 2752)); }
-.frame .ipad-l     { --w: min(100%, 880px, calc(78svh * 2752 / 2064)); }
-.frame .duo-open   { --w: min(100%, 900px, calc(78svh * 2853 / 2007)); }
+/* Landscape devices sit under the headline; sized so headline and device share one screen. */
+.frame .ipad-l     { --w: min(100%, 880px, max(400px, calc((100svh - 430px) * 2752 / 2064))); }
+.frame .duo-open   { --w: min(100%, 900px, max(420px, calc((100svh - 430px) * 2853 / 2007))); }
+@media (min-width: 900px) { .frame.wide { padding-block: clamp(64px, 9vh, 120px); min-height: 0; } }
 
 /* The hero pair sits side by side, bottoms aligned, never overlapping. */
 .stage-pair { gap: clamp(16px, 2.4vw, 36px); align-items: flex-end; }
@@ -261,7 +263,7 @@ main > section {
 .everyone .copy { display: grid; gap: 28px; }
 .roles {
   display: grid; gap: 0 clamp(24px, 4vw, 64px);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   margin-top: 24px;
 }
 .roles li { padding: 24px 0 28px; border-top: 1px solid var(--hairline); }
