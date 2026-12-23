@@ -37,8 +37,9 @@
 @media (min-width: 900px) {
   .poster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .poster:has(.ipad-l) { grid-template-columns: minmax(0, 4.2fr) minmax(0, 6.8fr); }
+  .poster.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .poster.flip .text { order: 2; }
-  .pdev .iphone { --w: min(30vw, calc(74svh * 760 / 1652)); }
+  .pdev .iphone { --w: min(30vw, calc(70svh * 760 / 1652)); }
   .pdev .ipad-l { --w: min(100%, calc(64svh * 4 / 3)); }
 }
 @media (max-width: 899px) { .poster { padding: 96px var(--gutter) 80px; } .pdev { order: 2; } }

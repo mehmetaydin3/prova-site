@@ -171,3 +171,4 @@ ul { padding: 0; list-style: none; }
   background: radial-gradient(70% 55% at 50% 40%, rgba(168,144,250,.35), transparent 70%), radial-gradient(60% 50% at 70% 90%, rgba(253,114,103,.22), transparent 70%), #0D0B1C; }
 .brandscreen img { width: 16cqi; height: auto; }
 .brandscreen span { font-size: 9cqi; font-weight: 700; letter-spacing: -.02em; }
+@media (min-width: 900px) { .switch { top: 76px; bottom: auto; left: auto; right: var(--gutter); transform: none; } }
