@@ -85,7 +85,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Type ---------- */
 .big {
   font-weight: 700;
-  font-size: clamp(44px, 10.4vw, 152px);
+  font-size: clamp(44px, 12vw, 152px);
   line-height: .96;
   letter-spacing: -.045em;
   text-wrap: balance;
