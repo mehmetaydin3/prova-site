@@ -44,7 +44,8 @@ through https://provamusic.app/docs/support. We answer in English.
 | **Time zone** | Read from your device so that "today's practice" and your streak follow your own day, not a server's. It tells us your rough region, and nothing more precise. Prova never asks for your location. |
 
 Optional: an **instrument** and a short **bio**, if you add them to your
-profile. Prova has no profile photos.
+profile. Prova has no profile photos. Your **notification preferences** (which
+kinds of notification you want) are kept with your account.
 
 ### When you use Prova
 
@@ -69,6 +70,8 @@ profile. Prova has no profile photos.
   their own — a PDF file, or printed pages scanned with the camera (we keep the
   resulting PDF, not photos) — and any markings either of you draw on it.
 - **Lesson notes** a teacher writes after a lesson.
+- **A teacher's library** — pieces a teacher keeps for teaching, with their
+  sheet music and video links, and saved assignment templates.
 - **Notifications.** If you allow notifications, a device token so we can send
   them, and a list of your recent notifications in the app. A notification can
   include the sender's name and the first part of a message.
@@ -166,8 +169,8 @@ asks us to name a legal basis (for example in the EU, the UK and Brazil):
 checked against a list of inappropriate words. A message that matches is
 flagged for the teacher in that conversation to review. It is still delivered.
 
-**Reporting and blocking.** You can report any message or comment someone else
-sent you. The report — your reason, any note you add, and a copy of the
+**Reporting and blocking.** You can report any message, comment or lesson note
+someone else sent you. The report — your reason, any note you add, and a copy of the
 reported text and who wrote it — goes to the Prova team, not to the person
 you reported, and we review it within 24 hours. You can also block someone,
 which ends your teacher–student link: they can't message you or send you
@@ -190,9 +193,9 @@ on our instructions and only to provide their service to us:
   process that audio to turn it into text; Prova keeps only the text.
 
 **YouTube.** If a video link is added to a piece (by a teacher, or by a student
-on their own piece) and you press play, the video loads from YouTube's
-privacy-enhanced player (youtube-nocookie.com), so Google receives your IP
-address and information about the video playback under
+on their own piece) and you press play, the video loads from YouTube
+(the player is YouTube's privacy-enhanced youtube-nocookie.com), so Google
+receives your IP address and information about the video playback under
 [Google's privacy policy](https://policies.google.com/privacy). The player
 can't navigate anywhere else, and it keeps no cookies between videos. If you
 don't play the video, nothing is sent to YouTube.
@@ -246,9 +249,9 @@ It happens straight away and can't be undone. A few things work differently:
 - **Backups** of our database are kept for up to 7 days and then overwritten.
   We don't restore deleted accounts from them.
 
-**You can also delete single things.** Any recording or comment you made can be
-deleted on its own in the app. To remove a message you sent, email
-[SUPPORT EMAIL] and we'll remove it. This applies to everyone, and the
+**You can also delete single things.** Any recording you made can be deleted
+on its own in the app. To remove a message, comment or lesson note you wrote,
+email [SUPPORT EMAIL] and we'll remove it. This applies to everyone, and the
 law in some places (for example California, for users under 18) gives you this
 right specifically.
 
@@ -297,7 +300,7 @@ check that the request comes from the account's owner.
 
 Prova is for people aged **13 and over**. Everyone enters a date of birth
 before an account is made. If the date shows someone is under 13, they can't
-continue, and no account is created.
+continue, and an account that gives an under-13 date can't be used.
 
 We don't knowingly keep information about children under 13. If you believe a
 child under 13 is using Prova, email [SUPPORT EMAIL] and we'll delete
@@ -325,8 +328,8 @@ pages and keep them secure.
 ## 13. Changes to this policy
 
 If we change this policy, we'll update the date at the top. If a change
-materially affects how we use your information, we'll tell you in the app
-before it takes effect.
+materially affects how we use your information, we'll tell you in the app or
+by email before it takes effect.
 
 ## 14. Contact
 

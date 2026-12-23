@@ -55,8 +55,8 @@ and enter the code. Then wait for your teacher to approve you.
 
 ## Safety: reporting and blocking
 
-- **Report:** press and hold a message or comment from someone else and choose
-  Report, or use the ••• menu on a conversation. Reports come to us, not to the
+- **Report:** press and hold a message, comment or lesson note from someone
+  else and choose Report, or use the ••• menu on a conversation. Reports come to us, not to the
   other person, and we review every report within 24 hours.
 - **Block:** from the same ••• menu. It ends the teacher–student link. Undo it
   under **Profile → Blocked people**.
