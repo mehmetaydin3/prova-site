@@ -217,7 +217,7 @@ main section {
   /* camera: island on phones, a dot on iPad */
   content: ""; position: absolute; left: 50%; transform: translateX(-50%);
   top: var(--cam-top, 3.4cqi); width: var(--cam-w, 30cqi); height: var(--cam-h, 8.6cqi);
-  border-radius: 999px; background: #0B0A12;
+  border-radius: 999px; background: #0B0A12; z-index: 2;
 }
 .device .screen img, .device .screen video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; /* drop the final capture in here */
@@ -571,3 +571,7 @@ main section.paper {
 @media (prefers-reduced-motion: reduce) {
   .orbit i, .glow { animation: none !important; }
 }
+
+/* A landscape iPad can stand in the hero pair too (for landscape captures). */
+.stage-pair .ipad-l { --w: min(clamp(260px, 40vw, 660px), max(300px, calc((100svh - 520px) * 2752 / 2064))); }
+@media (max-width: 899px) { .stage-pair .ipad-l { --w: 62vw; } }
