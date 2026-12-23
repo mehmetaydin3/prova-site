@@ -193,14 +193,51 @@
     });
   }
 
-  // ---- Preview links only: a switch between the looks being compared ----
-  if (/\.pages\.dev$/.test(location.hostname) || /[?&]look=/.test(location.search)) {
-    const now = root.dataset.look || 'night';
+  // ---- Preview links only: switches between the looks and the call-to-action plans being compared ----
+  if (/\.pages\.dev$/.test(location.hostname) || /[?&](look|plan)=/.test(location.search)) {
+    const look = root.dataset.look || 'night';
+    const plan = root.dataset.plan || 'story';
+    const link = (l, p) => {
+      const q = new URLSearchParams();
+      if (l !== 'night') q.set('look', l);
+      if (p !== 'story') q.set('plan', p);
+      const s = q.toString();
+      return s ? `?${s}` : location.pathname;
+    };
+    const group = (label, items, now, make) => `<span>${label}</span>` + items
+      .map(([k, t]) => `<a href="${make(k)}"${k === now ? ' aria-current="true"' : ''}>${t}</a>`).join('');
     const bar = document.createElement('nav');
-    bar.className = 'look-switch'; bar.setAttribute('aria-label', 'Preview looks');
-    bar.innerHTML = '<span>Look</span>' + [['night', 'A · Night'], ['paper', 'B · Daylight'], ['color', 'C · Colour']]
-      .map(([k, t]) => `<a href="${k === 'night' ? location.pathname : `?look=${k}`}"${k === now ? ' aria-current="true"' : ''}>${t}</a>`).join('');
+    bar.className = 'look-switch'; bar.setAttribute('aria-label', 'Preview options');
+    bar.innerHTML = group('Look', [['night', 'A'], ['paper', 'B'], ['color', 'C']], look, (k) => link(k, plan))
+      + group('Plan', [['story', '1 · Story'], ['waitlist', '2 · Waitlist'], ['launch', '3 · Launch']], plan, (k) => link(look, k));
     document.body.appendChild(bar);
+  }
+
+  // ---- Waitlist plan (preview only): the form shows what would happen and sends nothing ----
+  document.querySelectorAll('[data-notify]').forEach((form) => form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = form.querySelector('input');
+    const note = form.parentElement.querySelector('.notify-note');
+    if (!input.value || !input.checkValidity()) {
+      if (note) note.textContent = 'Please enter an email address, like name@example.com.';
+      input.focus();
+      return;
+    }
+    if (note) note.textContent = 'Preview only: sign-ups aren’t connected yet, so nothing was sent.';
+  }));
+
+  // ---- Phones: the primary action waits at the bottom once the opening has scrolled away ----
+  const sticky = [...document.querySelectorAll('[data-sticky]')];
+  const heroEl = document.querySelector('.hero');
+  const closeEl = document.querySelector('.close');
+  if (sticky.length && heroEl && 'IntersectionObserver' in window) {
+    const seenNow = new Map();
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seenNow.set(e.target, e.isIntersecting));
+      const show = !seenNow.get(heroEl) && !seenNow.get(closeEl);
+      sticky.forEach((b) => b.classList.toggle('is-shown', show));
+    }, { threshold: 0.05 });
+    watch.observe(heroEl); if (closeEl) watch.observe(closeEl);
   }
 
   sync();
