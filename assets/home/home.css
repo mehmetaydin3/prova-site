@@ -603,3 +603,9 @@ main section.close::after {
 /* A landscape iPad can stand in the hero pair too (for landscape captures). */
 .stage-pair .ipad-l { --w: min(clamp(260px, 40vw, 660px), max(300px, calc((100svh - 520px) * 2752 / 2064))); }
 @media (max-width: 899px) { .stage-pair .ipad-l { --w: 62vw; } }
+
+/* Line the three groups up: who, value, then the list start at the same height. */
+@supports (grid-template-rows: subgrid) {
+  .group { grid-row: span 3; grid-template-rows: subgrid; }
+}
+.close .lede { max-width: 40ch; }
