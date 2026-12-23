@@ -777,7 +777,7 @@ html[data-look="color"] .frame.scene .numeral { pointer-events: none; }
 
 /* ---------- The look switcher, on preview links only ---------- */
 .look-switch {
-  position: fixed; z-index: 60; left: 50%; translate: -50% 0; top: max(12px, env(safe-area-inset-top));
+  position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); top: auto;
   display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
   background: rgba(13, 11, 28, .86); border: 1px solid rgba(244,242,250,.16);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 600 13px var(--font);
@@ -840,3 +840,7 @@ html[data-plan="launch"] [data-cta]:not([data-cta~="launch"]) { display: none !i
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
 html[data-look="paper"] .notify { background: #fff; }
 html[data-look="paper"] .nav nav .nav-cta.quiet, html[data-look="paper"] .button.quiet { background: transparent; color: #1A1726; }
+
+@media (min-width: 900px) { .film-on .look-switch { bottom: 84px; } }
+.look-switch { font-size: 12px; opacity: .92; }
+.look-switch a { min-height: 32px; padding: 0 10px; }
