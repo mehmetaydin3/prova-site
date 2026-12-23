@@ -29,9 +29,20 @@
     const want = html.classList.contains('mo') && innerWidth >= 1000 && innerHeight >= 620;
     if (want !== film) { film = want; html.classList.toggle('film-on', film); cur = -1; }
     if (film) size();
+    fit();
     tick();
   };
   let dims = {};
+  // Each headline fits its column: the widest line sets the size.
+  const fit = () => {
+    chs.forEach((c) => {
+      const h = c.querySelector('.big'); h.style.fontSize = '';
+      if (!film) return;
+      const col = c.querySelector('.copy').clientWidth, base = parseFloat(getComputedStyle(h).fontSize);
+      const widest = Math.max(...[...h.querySelectorAll('.ln > span')].map((s) => s.scrollWidth));
+      if (widest > col) h.style.fontSize = Math.floor(base * col / widest * .98) + 'px';
+    });
+  };
   const size = () => {
     const W = cam.clientWidth, H = cam.clientHeight * .86;
     const ipW = Math.min(W, H * 4 / 3), phH = Math.min(H, (W * .7) * 1652 / 760);
@@ -93,4 +104,5 @@
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; tick(); }); } }, { passive: true });
   addEventListener('resize', () => { decide(); cur = -1; tick(); });
   decide();
+  document.fonts && document.fonts.ready.then(fit);
 })();

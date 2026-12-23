@@ -152,3 +152,7 @@ ul { padding: 0; list-style: none; }
 .crop .ph { position: absolute; top: 6%; bottom: 6%; width: 2px; left: 2%; background: #F8AFD3; box-shadow: 0 0 16px 2px rgba(248,175,211,.8); }
 .mo .crop .ph { animation: ph 5s var(--slow) infinite; }
 @keyframes ph { 0% { left: 3%; opacity: 0; } 8% { opacity: 1; } 55%, 85% { left: 52%; opacity: 1; } 100% { left: 52%; opacity: 0; } }
+.brandscreen { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4cqi;
+  background: radial-gradient(70% 55% at 50% 40%, rgba(168,144,250,.35), transparent 70%), radial-gradient(60% 50% at 70% 90%, rgba(253,114,103,.22), transparent 70%), #0D0B1C; }
+.brandscreen img { width: 16cqi; height: auto; }
+.brandscreen span { font-size: 9cqi; font-weight: 700; letter-spacing: -.02em; }
