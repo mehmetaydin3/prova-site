@@ -135,12 +135,12 @@
 .pdev .narrow { display: none; }
 @media (max-width: 899px) {
   /* On phones the giant word sits right above its device, so the two read together. The words follow. */
-  .poster { gap: 22px; padding-top: 88px; }
+  .poster { gap: 20px; padding-top: 72px; }
   .poster .text { display: contents; }
   .poster .word { order: 1; }
   .poster .pdev { order: 2; }
   .poster .cap { order: 3; }
-  .pdev .iphone { --w: min(66vw, 330px, calc((100svh - 260px) * 760 / 1652)); }
+  .pdev .iphone { --w: min(66vw, 330px, calc((100svh - 320px) * 760 / 1652)); }
   .pdev .wide { display: none; }
   .pdev .narrow { display: block; }
 }
