@@ -146,7 +146,7 @@
 
   // ---- A quiet rise for sections below the fold (outside the film) ----
   if ('IntersectionObserver' in window && !reduced()) {
-    const items = document.querySelectorAll('main .everyone .big, main .everyone .copy > p, main .roles li, main .lineup figure, main .list .mid, main .features, main .paper .mid, main .facts, main .close .big, main .close .lede');
+    const items = document.querySelectorAll('main .everyone .big, main .everyone .copy > p, main .roles li, main .lineup figure, main .list .mid, main .list .lede, main .group, main .paper .mid, main .facts, main .close .big, main .close .lede');
     const rise = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); rise.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
