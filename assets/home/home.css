@@ -604,6 +604,7 @@ main section.close::after {
   .film-on .film .frame.scene {
     position: absolute; inset: 0; width: auto; max-width: none; margin: 0; height: 100svh; min-height: 0;
     padding: 92px max(var(--gutter), calc((100% - var(--max)) / 2)) 92px;
+    grid-template-rows: minmax(0, 1fr);
     opacity: 0; pointer-events: none; --enter: 1;
     transition: opacity .7s var(--ease), --enter 1.15s var(--ease);
   }
