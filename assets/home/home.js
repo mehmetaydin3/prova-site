@@ -193,6 +193,16 @@
     });
   }
 
+  // ---- Preview links only: a switch between the looks being compared ----
+  if (/\.pages\.dev$/.test(location.hostname) || /[?&]look=/.test(location.search)) {
+    const now = root.dataset.look || 'night';
+    const bar = document.createElement('nav');
+    bar.className = 'look-switch'; bar.setAttribute('aria-label', 'Preview looks');
+    bar.innerHTML = '<span>Look</span>' + [['night', 'A · Night'], ['paper', 'B · Daylight'], ['color', 'C · Colour']]
+      .map(([k, t]) => `<a href="${k === 'night' ? location.pathname : `?look=${k}`}"${k === now ? ' aria-current="true"' : ''}>${t}</a>`).join('');
+    document.body.appendChild(bar);
+  }
+
   sync();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
