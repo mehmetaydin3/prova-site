@@ -12,10 +12,12 @@
 
   // Words fit their column, and never take more than about a third of the screen's height.
   const fitWords = () => posters.forEach((p) => {
-    const w = p.querySelector('.word'), col = p.querySelector('.text').clientWidth;
+    const w = p.querySelector('.word'), t = p.querySelector('.text');
+    // On phones the text box is laid open around the device, so the word measures against the page instead.
+    const col = t.clientWidth || (p.clientWidth - parseFloat(getComputedStyle(p).paddingLeft) - parseFloat(getComputedStyle(p).paddingRight));
     w.style.setProperty('--wfs', '100px');
     const width = w.scrollWidth || 1;
-    const fs = Math.min(col / width * 100 * .98, innerHeight * (film ? .3 : .22) / .86, 260);
+    const fs = Math.min(col / width * 100 * .98, innerHeight * (film ? .3 : .16) / .86, 260);
     w.style.setProperty('--wfs', Math.floor(fs) + 'px');
   });
 
@@ -112,6 +114,7 @@
   const setT = (v) => {
     range.value = v; const label = `${fmt(v)} of 1:20`;
     sout.textContent = label; range.setAttribute('aria-valuetext', label);
+    ans.querySelectorAll('[data-rt]').forEach((el) => { el.textContent = fmt(v); });
     ans.style.setProperty('--ph', (v / 80).toFixed(4));
     ans.classList.toggle('hit042', Math.abs(v - 42) <= 2);
   };

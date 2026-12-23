@@ -32,8 +32,9 @@
 .pdev .iphone { --w: min(64vw, 330px); }
 .pdev .ipad-l { --w: min(100%, 720px); }
 .poster .spot { --dim: 0; --ring: 0; }
-.poster.on .spot { --dim: .5; --ring: 1; transition-delay: .9s; }
-.poster.on .lift { opacity: 1; transform: translate(var(--lx), var(--ly)) scale(var(--ls)); transition-delay: 1.25s; }
+.poster.on .spot { --dim: .2; --ring: 1; transition-delay: 1.6s; }
+.poster.on .hole { opacity: 1; transition-delay: 1.95s; }
+.poster.on .lift { opacity: 1; transform: translate(var(--lx), var(--ly)) scale(var(--ls)); transition-delay: 1.95s; }
 @media (min-width: 900px) {
   .poster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .poster:has(.ipad-l) { grid-template-columns: minmax(0, 4.2fr) minmax(0, 6.8fr); }
@@ -67,11 +68,12 @@
   background: radial-gradient(circle, rgba(253,170,70,.95) 0 34%, rgba(253,170,70,0) 70%); }
 .beat.hit { animation: hit .35s var(--ease); }
 @keyframes hit { 0% { opacity: 1; scale: 1.35; } 100% { opacity: 0; scale: .8; } }
-.playhead { left: calc(3% + var(--ph, 0) * 63%); top: 18.5%; height: 53.5%; width: 2px; background: #F8AFD3; box-shadow: 0 0 18px 2px rgba(248,175,211,.85); opacity: 0; transition: opacity .4s; }
+.playhead { left: calc((var(--p0) + var(--ph, 0) * var(--pw)) * 1%); top: calc(var(--pt) * 1%); height: calc(var(--phh) * 1%); width: 2px; background: #F8AFD3; box-shadow: 0 0 18px 2px rgba(248,175,211,.85); opacity: 0; transition: opacity .4s; }
 .playhead::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; border-radius: 50%; translate: -50% 0; background: #F8AFD3; }
 .poster.on .playhead, .poster.touched .playhead { opacity: 1; }
-.poster[data-key="answered"] .lift { opacity: 0; }
+.poster[data-key="answered"] .lift, .poster[data-key="answered"] .hole { opacity: 0; }
 .poster[data-key="answered"].hit042 .lift { opacity: 1; transform: translate(var(--lx), var(--ly)) scale(var(--ls)); transition-delay: 0s; }
+.poster[data-key="answered"].hit042 .hole { opacity: 1; transition-delay: 0s; }
 
 /* Things to play with */
 .play { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
@@ -119,3 +121,27 @@
 .lineup { display: flex; align-items: flex-end; justify-content: center; gap: clamp(18px, 2.6vw, 44px); margin-top: clamp(28px, 4vw, 56px); }
 .lineup .iphone { --w: 20%; --tone: #6377FB; } .lineup .ipad-l { --w: 50%; --tone: #A890FA; } .lineup .duo-closed { --w: 22%; --tone: #FDAA46; }
 @media (max-width: 899px) { .lineup { flex-wrap: wrap; } .lineup .ipad-l { --w: 100%; order: -1; } .lineup .iphone, .lineup .duo-closed { --w: 40%; } }
+
+/* Where a detail lifts out, the screen keeps a soft, empty place for it, so nothing shows twice. */
+.hole { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  border-radius: 2.2cqi; opacity: 0; pointer-events: none; background: rgba(24,23,27,.72);
+  -webkit-backdrop-filter: blur(1.4cqi) saturate(.6); backdrop-filter: blur(1.4cqi) saturate(.6);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 35%, transparent), inset 0 1.2cqi 2.4cqi rgba(0,0,0,.45);
+  transition: opacity .5s var(--ease); }
+/* The take's own time readout follows the slider. */
+.readout { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); padding: .1em .3em .1em 0;
+  background: rgb(46,42,39); color: #A3A0A6; font-size: calc(var(--fs) * 1cqi); font-weight: 500; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.readout b { color: #8E8CF8; font-weight: 600; }
+.pdev .narrow { display: none; }
+@media (max-width: 899px) {
+  /* On phones the giant word sits right above its device, so the two read together. The words follow. */
+  .poster { gap: 22px; padding-top: 88px; }
+  .poster .text { display: contents; }
+  .poster .word { order: 1; }
+  .poster .pdev { order: 2; }
+  .poster .cap { order: 3; }
+  .pdev .iphone { --w: min(66vw, 330px, calc((100svh - 260px) * 760 / 1652)); }
+  .pdev .wide { display: none; }
+  .pdev .narrow { display: block; }
+}
+.shot .hole, .shot .readout { display: none !important; }
