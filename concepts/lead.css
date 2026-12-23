@@ -42,7 +42,7 @@
 .ch .still .ipad-l { --w: min(100%, 760px); }
 .ch .still .spot { --dim: 0; --ring: 0; }
 .ch .still.in .spot { --dim: .45; --ring: 1; }
-.ch .still.in .lift { opacity: 1; transform: scale(1.04); transition-delay: .5s; }
+.ch .still.in .lift { opacity: 1; transform: translate(var(--lx, 0), var(--ly, 0)) scale(var(--ls, 1.2)); transition-delay: .5s; }
 @media (min-width: 900px) { .ch { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100svh; } .ch .still .iphone { --w: min(30vw, 360px, calc(76svh * 760 / 1652)); } }
 
 /* ---------- The film (desktop with motion) ---------- */

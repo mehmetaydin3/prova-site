@@ -35,7 +35,7 @@ ul { padding: 0; list-style: none; }
 .nav nav a:hover { color: var(--text); }
 .nav nav .cta { padding: 0 18px; border-radius: 999px; background: var(--text); color: var(--night); font-weight: 600; }
 .nav nav .cta:hover { background: #fff; color: var(--night); }
-@media (max-width: 639px) { .nav nav a { display: none; } }
+@media (max-width: 639px) { .nav nav a:not(.cta) { display: none; } }
 
 /* Concept switcher (preview only) */
 .switch { position: fixed; z-index: 45; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
