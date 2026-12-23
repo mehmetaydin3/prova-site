@@ -21,7 +21,7 @@
 .poster { position: relative; isolation: isolate; display: grid; gap: clamp(24px, 4vw, 64px); align-items: center;
   min-height: 100svh; padding: 110px var(--gutter) 120px; }
 .text { display: grid; gap: clamp(18px, 2.4vh, 30px); align-content: center; min-width: 0; }
-.word { margin: 0 0 -.06em -.04em; white-space: nowrap; font-size: var(--wfs, clamp(72px, 17vw, 200px)); font-weight: 800; letter-spacing: -.06em; line-height: .86;
+.word { width: max-content; max-width: none; margin: 0 0 -.06em -.04em; white-space: nowrap; font-size: var(--wfs, clamp(72px, 17vw, 200px)); font-weight: 800; letter-spacing: -.06em; line-height: .86;
   color: var(--text); }
 .word span { display: inline-block; background: linear-gradient(180deg, #fff 10%, color-mix(in srgb, var(--tone) 70%, white) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cap { display: grid; gap: 10px; max-width: 34rem; }
