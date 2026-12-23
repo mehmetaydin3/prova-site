@@ -97,11 +97,19 @@
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
 
-  steps.forEach((b) => b.addEventListener('click', () => {
-    const i = Number(b.dataset.step);
+  // Keyboard and screen-reader users reach every idea: focus inside a resting chapter brings it on stage.
+  const goTo = (i, smooth) => {
     const top = film.getBoundingClientRect().top + scrollY;
     const travel = film.offsetHeight - innerHeight;
-    scrollTo({ top: top + travel * ((i + 0.5) / frames.length), behavior: reduced() ? 'auto' : 'smooth' });
+    scrollTo({ top: top + travel * ((i + 0.5) / frames.length), behavior: smooth && !reduced() ? 'smooth' : 'auto' });
+  };
+  frames.forEach((f, i) => f.addEventListener('focusin', () => {
+    if (root.classList.contains('film-on') && i !== active) goTo(i, false);
+  }));
+
+  steps.forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.step);
+    goTo(i, true);
   }));
 
   // ---- Which mode: motion on or off, film on or off ----

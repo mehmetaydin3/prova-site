@@ -377,7 +377,7 @@ main section.paper {
 }
 .m-tag { position: absolute; top: 12px; right: 16px; font-size: 11px; letter-spacing: .06em; color: var(--text-3); }
 .m-track { position: relative; height: 56px; margin-top: 22px; }
-.wave { position: absolute; inset: 0; display: flex; align-items: center; gap: 2.5%; overflow: hidden; }
+.wave { position: absolute; inset: 0; display: flex; align-items: center; gap: 3px; overflow: hidden; }
 .wave i {
   flex: 1 1 0; min-width: 2px; height: calc(var(--h) * 100%); border-radius: 3px;
   background: linear-gradient(180deg, #6377FB, #A890FA);
@@ -508,13 +508,16 @@ main section.paper {
   .film-on .film .frame {
     position: absolute; inset: 0; margin-inline: auto; min-height: 0; height: 100svh;
     padding-top: clamp(88px, 12vh, 128px); padding-bottom: clamp(88px, 12vh, 120px);
-    opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity .5s var(--ease), visibility 0s linear .5s;
+    opacity: 0; pointer-events: none;
+    transition: opacity .5s var(--ease);
   }
   .film-on .film .frame .kicker { display: none; }
+  .film-on .film .frame .iphone     { --w: calc(68svh * 1206 / 2622); }
+  .film-on .film .frame .duo-closed { --w: calc(66svh * 1398 / 2034); }
+  .film-on .film .frame .ipad-p     { --w: calc(66svh * 2064 / 2752); }
   .film-on .film .frame.wide .ipad-l { --w: min(100%, 880px, max(380px, calc((100svh - 500px) * 2752 / 2064))); }
   .film-on .film .frame.wide .duo-open { --w: min(100%, 900px, max(400px, calc((100svh - 500px) * 2853 / 2007))); }
-  .film-on .film .frame.is-active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s var(--ease), visibility 0s; }
+  .film-on .film .frame.is-active { opacity: 1; pointer-events: auto; }
   /* the words arrive first, then the device and the moment */
   .film-on .film .frame .big { transform: translateY(46px); opacity: 0; transition: transform .8s var(--ease), opacity .6s var(--ease); }
   .film-on .film .frame .stage { transform: translateY(70px) scale(.94); opacity: 0; transition: transform 1s var(--ease) .08s, opacity .7s var(--ease) .08s; }
