@@ -29,28 +29,72 @@ PLACEHOLDER_RE = re.compile(r"\[(" + "|".join(re.escape(p) for p in PLACEHOLDERS
 SUPPORT_MD = """\
 # Support
 
-Email [SUPPORT EMAIL] with your device and a description of what happened.
+Email **[SUPPORT EMAIL]** with your device (iPhone or iPad), the version
+of Prova, and what happened. A person reads every email. We answer in English.
 
-## Password reset
+## Signing in and passwords
 
-Request a password reset from sign-in. Prova emails you a code.
+- Prova uses email sign-in. On the first screen, tap **Sign in** at the bottom
+  ("Have an account? Sign in").
+- **Forgot your password?** Tap it on the sign-in screen. Prova emails you a
+  code: enter it in the app, then choose a new password. A link in the same
+  email also works on the iPhone or iPad that asked for it.
+- No email? Check your spam folder, then write to us.
 
-## Join your teacher
+## Joining your teacher
 
-Tap an invite link or enter your teacher's code, then wait for approval.
+Tap the invite link your teacher sent, or tap **I have a class code** on Today
+and enter the code. Then wait for your teacher to approve you.
 
-## Privacy and safety
+## Your privacy
 
-Takes are private unless shared with your teacher. Report and block tools are available in the app.
+- Your takes are private until you share one with your teacher.
+- Students can't see or message other students. There is no public feed.
+- To ask what we hold about you, or for a copy, email [SUPPORT EMAIL].
+  The [privacy policy](https://provamusic.app/docs/privacy) explains everything.
 
-## Beta access
+## Safety: reporting and blocking
 
-The beta is for students 13 and older, on iPhone and iPad through TestFlight.
-Free during the beta. When pricing arrives, teachers pay; students and parents never do.
+- **Report:** press and hold a message or comment from someone else and choose
+  Report, or use the ••• menu on a conversation. Reports come to us, not to the
+  other person, and we review every report within 24 hours.
+- **Block:** from the same ••• menu. It ends the teacher–student link. Undo it
+  under **Profile → Blocked people**.
+- If someone is in immediate danger, contact your local emergency services
+  first.
 
-General enquiries: [GENERAL EMAIL].
+## Deleting your account
 
-TODO(founder): confirm support instructions against the current build before publication.
+**Profile → Delete account**, then type DELETE. This permanently deletes your
+account and everything in it, including your recordings. It can't be undone.
+
+## Age
+
+Prova is for people 13 and older. If you believe a child under 13 is using
+Prova, email [SUPPORT EMAIL] and we'll delete the account.
+
+## Copyright
+
+To report material you believe infringes your copyright, email our copyright
+agent at [SUPPORT EMAIL]. Section 7 of the
+[terms of service](https://provamusic.app/docs/terms) lists what to include.
+
+## Price
+
+Prova is free to download, and this version is free to use. There is nothing
+to buy in it.
+
+## For authorities
+
+Authorities, including EU authorities under the Digital Services Act, can
+contact us at [SUPPORT EMAIL], in English.
+
+## Who runs Prova
+
+Mehmet Aydin · Los Angeles, California, USA · [SUPPORT EMAIL]
+
+[Privacy policy](https://provamusic.app/docs/privacy) ·
+[Terms of service](https://provamusic.app/docs/terms)
 """
 
 INDEX_MD = """\
