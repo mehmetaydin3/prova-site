@@ -173,3 +173,7 @@ ul { padding: 0; list-style: none; }
 .brandscreen img { width: 16cqi; height: auto; }
 .brandscreen span { font-size: 9cqi; font-weight: 700; letter-spacing: -.02em; }
 @media (min-width: 900px) { .switch { top: 76px; bottom: auto; left: auto; right: var(--gutter); transform: none; } }
+/* Review stills only (?shot): flat screens so the real captures can be laid in afterwards. */
+.shot .device .screen > img, .shot .spot, .shot .lift, .shot .playhead, .shot .glare, .shot .beat, .shot .rec-pulse, .shot .device.iphone .screen::after { display: none !important; }
+.shot .device .screen { background: #FF00FF !important; box-shadow: none !important; }
+.shot .switch { display: none; }
