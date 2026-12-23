@@ -73,14 +73,14 @@ You also may not try to get around the age requirement, access an account or
 data that isn't yours, interfere with the service or its security, or copy,
 scrape, reverse-engineer or resell the app.
 
-Content that sexualises a minor is reported to the National Center for Missing
-& Exploited Children and to law enforcement.
+We report content that sexualises a minor to the National Center for Missing
+& Exploited Children, as US law requires, and to law enforcement.
 
 ## 6. Reporting, and what we do about it
 
 If you see anything that breaks these rules, or anyone makes you feel unsafe,
-**report it in the app** — press and hold the message or comment and choose
-Report — or contact us through **Profile → Contact support** or at
+**report it in the app** — press and hold the message, comment or lesson note
+and choose Report — or contact us through **Profile → Contact support** or at
 [SUPPORT EMAIL]. Reports come to us, not to the person you reported. You can
 also **block** someone from the same conversation menu, which ends your link
 with them in Prova. If someone is in immediate danger, contact emergency
@@ -133,7 +133,7 @@ aren't responsible for content on services we don't control.
 
 We're improving Prova all the time, so features may change, and we may stop
 offering some of them. If we change these terms in a way that matters, we'll
-tell you in the app before the change takes effect. If you keep using Prova
+tell you in the app or by email before the change takes effect. If you keep using Prova
 after that, the new terms apply; if you don't agree, you can delete your
 account.
 
