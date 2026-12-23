@@ -155,13 +155,14 @@ main > section {
   /* Upright devices sit beside the words, so the whole idea fits one screen. */
   .frame:not(.wide) {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    grid-template-rows: auto auto auto;
-    align-content: center;
+    grid-template-rows: auto;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: 6svh;
   }
-  .frame:not(.wide) .kicker, .frame:not(.wide) .big { grid-column: 1; }
+  .frame:not(.wide) .copy { display: flex; flex-direction: column; gap: 28px; grid-column: 1; grid-row: 1; }
   .frame:not(.wide) .big { font-size: clamp(44px, 8vw, 132px); }
-  .frame:not(.wide) .copy > p:not(.kicker) { align-self: start; }
-  .frame:not(.wide) .stage { grid-column: 2; grid-row: 1 / span 3; align-self: center; align-items: center; }
+  .frame:not(.wide) .stage { grid-column: 2; grid-row: 1; align-items: center; }
 
   .hero { grid-template-rows: auto auto auto 1fr; padding-top: clamp(120px, 18vh, 200px); }
   .hero .big { grid-row: 1; }
@@ -200,7 +201,7 @@ main > section {
   box-shadow:
     0 0 0 1.5px rgba(232, 228, 242, .62),
     inset 0 0 0 1px rgba(255, 255, 255, .05),
-    0 50px 100px -40px rgba(71, 60, 221, .55);
+    0 40px 90px -50px rgba(71, 60, 221, .35);
 }
 .device .screen {
   position: relative; height: 100%; overflow: hidden;
@@ -234,9 +235,9 @@ main > section {
 }
 
 /* Fit the tall phones to the viewport height so they are always seen whole. */
-.frame .iphone     { --w: min(clamp(236px, 26vw, 380px), calc(80svh * 1206 / 2622)); }
-.frame .duo-closed { --w: min(clamp(270px, 32vw, 480px), calc(78svh * 1398 / 2034)); }
-.frame .ipad-p     { --w: min(clamp(290px, 40vw, 600px), calc(80svh * 2064 / 2752)); }
+.frame .iphone     { --w: min(clamp(236px, 26vw, 380px), calc(78svh * 1206 / 2622)); }
+.frame .duo-closed { --w: min(clamp(270px, 32vw, 480px), calc(76svh * 1398 / 2034)); }
+.frame .ipad-p     { --w: min(clamp(290px, 40vw, 600px), calc(76svh * 2064 / 2752)); }
 .frame .ipad-l     { --w: min(100%, 880px, calc(78svh * 2752 / 2064)); }
 .frame .duo-open   { --w: min(100%, 900px, calc(78svh * 2853 / 2007)); }
 
