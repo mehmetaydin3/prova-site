@@ -841,6 +841,6 @@ html[data-plan="launch"] [data-cta]:not([data-cta~="launch"]) { display: none !i
 html[data-look="paper"] .notify { background: #fff; }
 html[data-look="paper"] .nav nav .nav-cta.quiet, html[data-look="paper"] .button.quiet { background: transparent; color: #1A1726; }
 
-@media (min-width: 900px) { .film-on .look-switch { bottom: 84px; } }
+@media (min-width: 900px) { .look-switch { top: 72px; bottom: auto; } }
 .look-switch { font-size: 12px; opacity: .92; }
 .look-switch a { min-height: 32px; padding: 0 10px; }
