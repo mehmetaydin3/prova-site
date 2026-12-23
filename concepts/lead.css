@@ -117,3 +117,4 @@ html.film-on .ch .mask .ln:nth-child(2) > span { --i: 1; }
 .roles li::before { content: "✓ "; color: var(--c3); }
 @media (max-width: 899px) { .lineup { flex-wrap: wrap; } .lineup .ipad-l { --w: 100%; order: -1; } .lineup .iphone, .lineup .duo-closed { --w: 42%; } }
 .film-on .ch .big .ln { white-space: nowrap; }
+.morph { --edge: 5px; }
