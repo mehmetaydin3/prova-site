@@ -12,14 +12,15 @@
 .mo .hero::before { animation: drift 18s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate(-4%, 3%) scale(1.08); } }
 .hero-copy { display: grid; gap: 26px; }
-.hero .big { font-size: clamp(52px, 7.2vw, 144px); }
+.hero .big { font-size: clamp(48px, min(5.9vw, 12.5vh), 136px); }
+@media (min-width: 1000px) { .hero .big .ln { white-space: nowrap; } }
 .pair { position: relative; justify-self: end; width: min(100%, calc((100svh - 190px) * 1.333 / .9)); padding: 0 0 8% 15%; }
 .pair .p-back { --w: 100%; --tone: #6377FB; }
 .pair .p-front { --w: 27%; --tone: #F8AFD3; position: absolute; left: 0; bottom: 0; }
 .pair .device { translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px); }
 .pair .p-back { --d: -10; } .pair .p-front { --d: 22; }
 .pair { scale: calc(1 - var(--out, 0) * .07); opacity: calc(1 - var(--out, 0) * .7); }
-@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); } }
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .mo .pair .p-back { animation: swing 1.6s var(--slow) .15s both; }
 .mo .pair .p-front { animation: pop 1.3s var(--spring) .75s both; }
 .mo .pair .glare { animation: sweep 2.4s var(--ease) 1.7s both; }
@@ -50,6 +51,7 @@
   gap: clamp(20px, 3vw, 56px); align-items: center; width: min(100%, calc(1640px + 2 * var(--gutter))); margin-inline: auto; padding: 92px var(--gutter) 40px; }
 .film-on .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(38% 52% at 70% 52%, color-mix(in srgb, var(--tone) 34%, transparent), transparent 72%); transition: --tone 1s var(--ease); }
+.rail { list-style: none; margin: 0; padding: 0; }
 .film-on .rail { display: grid; gap: 2px; align-self: center; grid-column: 1; grid-row: 1; }
 .rail .grp { margin: 18px 0 6px 12px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .rail .grp:first-child { margin-top: 0; }
