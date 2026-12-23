@@ -25,7 +25,7 @@
   function count(el, to, ms, fmt) {
     const start = performance.now();
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / ms);
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
       el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - t, 3))));
       if (t < 1 && playing(el)) requestAnimationFrame(tick);
       else el.textContent = fmt(to);
