@@ -275,9 +275,10 @@ main > section {
 }
 .lineup figure { display: grid; justify-items: center; gap: 18px; }
 .lineup figcaption { color: var(--text-3); font-size: 15px; font-weight: 500; }
-.lineup .iphone     { --w: clamp(84px, 15vw, 210px); }
-.lineup .duo-closed { --w: clamp(112px, 19vw, 266px); }
-.lineup .ipad-p     { --w: clamp(150px, 30vw, 420px); }
+/* Mins add up to 205px plus 32px of gaps, so the three fit a 320px phone. */
+.lineup .iphone     { --w: clamp(48px, 15vw, 210px); }
+.lineup .duo-closed { --w: clamp(60px, 19vw, 266px); }
+.lineup .ipad-p     { --w: clamp(96px, 30vw, 420px); }
 .lineup .tbd { font-size: clamp(9px, 4cqi, 13px); }
 
 /* ---------- Everything you need ---------- */
