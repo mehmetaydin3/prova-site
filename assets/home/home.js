@@ -13,7 +13,7 @@
   const film = document.querySelector('[data-film]');
   const frames = film ? [...film.querySelectorAll('.frame')] : [];
   const steps = film ? [...film.querySelectorAll('[data-step]')] : [];
-  const filmBar = film && film.querySelector('[data-film-progress]');
+  const stageEl = film && film.querySelector('.film-stage');
   const filmUi = film && film.querySelector('.film-ui');
   const moments = [...document.querySelectorAll('[data-moment]')];
   const toggle = document.querySelector('[data-motion-toggle]');
@@ -21,7 +21,7 @@
   let queued = false;
 
   // ---- A moment plays: restart its little scene, and run its counters ----
-  const playing = (el) => el.closest('.moment')?.classList.contains('play');
+  const playing = (el) => el.closest('[data-moment]')?.classList.contains('play');
   function count(el, to, ms, fmt) {
     const start = performance.now();
     const tick = (now) => {
@@ -40,20 +40,52 @@
     const timer = moment.querySelector('[data-timer]');
     if (timer) count(timer, 754, 2400, (v) => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`);
     const streak = moment.querySelector('[data-count]');
-    if (streak) count(streak, Number(streak.dataset.count), 1400, String);
+    if (streak) count(streak, Number(streak.dataset.count), 1600, String);
+    const clock = moment.querySelector('[data-clock]');
+    if (clock) setTimeout(() => count(clock, Number(clock.dataset.clock), 2400, (v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`), 300);
   }
 
   // Index the waveform bars once, so they rise left to right.
   document.querySelectorAll('.wave').forEach((w) => [...w.children].forEach((bar, i) => bar.style.setProperty('--i', i)));
 
-  // ---- Mine / Teacher / Both (as on the October site's score) ----
-  document.querySelectorAll('.m-mark').forEach((card) => {
-    const buttons = [...card.querySelectorAll('[data-layer]')];
+  // ---- Mine / Teacher / Both: the buttons sit with the words and steer the illustration ----
+  document.querySelectorAll('.layers').forEach((group) => {
+    const scene = group.closest('.frame');
+    const buttons = [...group.querySelectorAll('[data-layer]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
-      card.dataset.layer = b.dataset.layer;
+      scene.dataset.layer = b.dataset.layer;
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }));
   });
+
+  // ---- Headlines fit their column: as big as the column and the screen allow, never under the device ----
+  const wideOnly = matchMedia('(min-width: 900px)');
+  function fit() {
+    document.querySelectorAll('.frame.scene .big').forEach((big) => {
+      big.style.removeProperty('--fit');
+      if (!wideOnly.matches) return;
+      const col = big.parentElement.clientWidth;
+      const size = parseFloat(getComputedStyle(big).fontSize);
+      const widest = Math.max(...[...big.querySelectorAll('.ln > span')].map((s) => s.getBoundingClientRect().width));
+      if (!col || !widest) return;
+      const target = Math.min(size * (col / widest) * 0.97, innerHeight * 0.15, 172);
+      big.style.setProperty('--fit', `${target.toFixed(1)}px`);
+    });
+  }
+
+  // ---- The pointer leans the device a little (fine pointers only) ----
+  const fine = matchMedia('(pointer: fine)');
+  const lean = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+  function leanStep() {
+    lean.x += (lean.tx - lean.x) * 0.08; lean.y += (lean.ty - lean.y) * 0.08;
+    if (stageEl) { stageEl.style.setProperty('--mx', lean.x.toFixed(4)); stageEl.style.setProperty('--my', lean.y.toFixed(4)); }
+    if (Math.abs(lean.tx - lean.x) + Math.abs(lean.ty - lean.y) > 0.001) requestAnimationFrame(leanStep); else lean.on = false;
+  }
+  addEventListener('pointermove', (e) => {
+    if (!fine.matches || !root.classList.contains('film-on')) return;
+    lean.tx = e.clientX / innerWidth - 0.5; lean.ty = e.clientY / innerHeight - 0.5;
+    if (!lean.on) { lean.on = true; requestAnimationFrame(leanStep); }
+  }, { passive: true });
 
   // ---- Outside the film, a moment plays once when it comes into view ----
   const seen = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
@@ -91,8 +123,11 @@
     if (nav) nav.classList.toggle('is-solid', scrollY > 8);
     if (film && root.classList.contains('film-on')) {
       const p = filmProgress();
-      if (filmBar) filmBar.style.setProperty('--fp', p.toFixed(4));
-      setActive(Math.min(frames.length - 1, Math.floor(p * frames.length * 0.999)));
+      const pos = p * frames.length * 0.9999;
+      const i = Math.min(frames.length - 1, Math.floor(pos));
+      if (stageEl) stageEl.style.setProperty('--cp', (pos - i).toFixed(4));
+      steps.forEach((b, n) => { b.style.setProperty('--sp', n < i ? 1 : n === i ? (pos - i).toFixed(3) : 0); b.style.setProperty('--k', n); });
+      setActive(i);
     }
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
@@ -132,6 +167,7 @@
     if (still) moments.forEach((m) => m.classList.remove('play'));
     else if (seen) moments.forEach((m) => seen.observe(m));
     schedule();
+    requestAnimationFrame(fit);
   }
 
   if (toggle) toggle.addEventListener('click', () => {
@@ -158,4 +194,7 @@
   }
 
   sync();
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); }, { passive: true });
 })();
