@@ -1,5 +1,5 @@
 {
-  "_note": "Filled 2026-12-23 from launch-drafts/legal-values-needed.md. DATE stays null until go-live day. LOG DAYS and BACKUP DAYS are 7 only on Supabase Pro (the project was still on Free on 2026-12-23).",
+  "_note": "Filled 2026-12-23 from launch-drafts/legal-values-needed.md. Published at the founder's go before counsel review. The pages say logs are deleted within 7 days and backups kept up to 7 days, true on Free and on Pro.",
   "WEBSITE": "https://provamusic.app",
   "REGION": "the United States, West US (us-west-1)",
   "COPYRIGHT AGENT": "our copyright agent",
@@ -11,6 +11,6 @@
   "EMAIL PROVIDER": "Resend",
   "BACKUP DAYS": "7",
   "LOG DAYS": "7",
-  "DATE": null,
+  "DATE": "December 22, 2026",
   "GENERAL EMAIL": "hello@provamusic.app"
 }

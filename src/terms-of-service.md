@@ -1,6 +1,6 @@
 # Prova Terms of Service
 
-_Last updated: [DATE]_
+_Last updated: December 22, 2026_
 
 These terms are an agreement between you and Mehmet Aydin, an individual based
 in Los Angeles, California, USA ("**Prova**", "**we**", "**us**") about your use of the Prova app and service. By creating an

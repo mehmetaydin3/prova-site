@@ -1,6 +1,6 @@
 # Prova Privacy Policy
 
-_Last updated: [DATE]_
+_Last updated: December 22, 2026_
 
 Prova is a music-practice app. A teacher sets practice, a student practices and
 records it, and the teacher listens and replies. Students and self-learners can
@@ -93,7 +93,7 @@ sheet music.
 
 When the app talks to our servers, the servers record technical details such as
 your IP address, the time, and the app and system version. We use these only
-to run the service and keep it secure, and they're deleted after 7 days.
+to run the service and keep it secure, and they're deleted within 7 days.
 
 ### Crash reports from Apple
 
@@ -214,8 +214,8 @@ protections in our agreements with these providers.
 | Information | How long |
 |---|---|
 | Your account and everything in it | Until you delete your account |
-| Server logs | 7 days |
-| Database backups | 7 days, then overwritten |
+| Server logs | Deleted within 7 days |
+| Database backups | Kept for up to 7 days, then overwritten |
 | A closed report and its copy of the reported message | 180 days after the report is closed, and longer only where the law requires us to keep it |
 | Weekly usage totals | Kept, since they name no one |
 
@@ -243,8 +243,8 @@ It happens straight away and can't be undone. A few things work differently:
   report is closed, so we can finish reviewing it — and longer only where the
   law requires us to preserve it. Reports you filed stay too, without your
   name.
-- **Backups** of our database are kept for 7 days and then overwritten. We
-  don't restore deleted accounts from them.
+- **Backups** of our database are kept for up to 7 days and then overwritten.
+  We don't restore deleted accounts from them.
 
 **You can also delete single things.** Any recording or comment you made can be
 deleted on its own in the app. To remove a message you sent, email
