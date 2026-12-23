@@ -17,7 +17,9 @@
     hero.style.setProperty('--hp', clamp(-h.top / (hero.offsetHeight - innerHeight)).toFixed(3));
     const r = reel.getBoundingClientRect();
     const p = clamp(-r.top / (reel.offsetHeight - innerHeight));
-    const pos = p * (posters.length - 1);
+    // Hold on each poster, then glide to the next.
+    const seg = p * (posters.length - 1), i = Math.floor(seg), t = clamp((seg - i - .4) / .6);
+    const pos = Math.min(posters.length - 1, i + t * t * (3 - 2 * t));
     track.style.setProperty('--rp', pos.toFixed(4));
     bar.style.setProperty('--bp', p.toFixed(4));
     posters.forEach((el, i) => { const o = clamp(i - pos, -1.2, 1.2); el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--ao', Math.abs(o).toFixed(3)); });
