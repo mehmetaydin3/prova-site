@@ -110,7 +110,8 @@
 .person.wide summary { grid-template-areas: "pic name plus" "pic line plus" "week week week"; }
 .person.wide .week { grid-area: week; margin-top: 20px; }
 @media (min-width: 900px) {
-  .person.wide summary { grid-template-columns: auto minmax(180px, 3fr) minmax(0, 7fr) auto; grid-template-areas: "pic name week plus" "pic line week plus"; column-gap: 20px; }
+  .person.wide summary { grid-template-columns: auto minmax(180px, 3fr) minmax(0, 7fr) auto; grid-template-rows: 1fr 1fr; grid-template-areas: "pic name week plus" "pic line week plus"; column-gap: 20px; }
+  .person.wide summary .pic { align-self: center; }
   .person.wide .week { margin: 0 0 0 24px; align-self: center; }
 }
 .person .more { margin: 0; padding: 0 24px 24px 100px; list-style: none; display: grid; gap: 8px; color: var(--text-2); }
