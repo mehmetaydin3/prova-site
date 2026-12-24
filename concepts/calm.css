@@ -75,7 +75,7 @@
 .art-comment .bars rect.played { fill: #B7AEE8; }
 .art-comment .pin { position: absolute; top: -22px; height: calc(clamp(80px, 9vw, 128px) + 30px); left: var(--at); width: 3px; margin-left: -1.5px; border-radius: 3px; background: #FDBA6B; }
 .art-comment .pin span { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -6px); padding: 4px 12px; border-radius: 999px; background: #FDBA6B; color: var(--night); font-size: 16px; font-weight: 700; white-space: nowrap; }
-.art-comment .cmt { position: relative; margin: 8px 0 0 calc(var(--at) - 1.5px); max-width: min(30ch, calc(100% - var(--at))); padding: 18px 22px; border-radius: 4px 20px 20px 20px; background: #F4F2FA; color: var(--night); font-size: clamp(21px, 2.1vw, 30px); font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
+.art-comment .cmt { text-wrap: balance; position: relative; margin: 8px 0 0 calc(var(--at) - 1.5px); max-width: min(30ch, calc(100% - var(--at))); padding: 18px 22px; border-radius: 4px 20px 20px 20px; background: #F4F2FA; color: var(--night); font-size: clamp(21px, 2.1vw, 30px); font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
 
 /* 4. compare */
 .art-cmp { display: grid; gap: 24px; }
@@ -95,7 +95,7 @@
 
 /* ---------- Five people ---------- */
 .c-people { padding-top: var(--gap); }
-.people { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.people { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 @media (min-width: 900px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .person { border-radius: 24px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--hairline); }
 .person.wide { grid-column: 1 / -1; }
@@ -105,18 +105,18 @@
 .person summary .pic { grid-area: pic; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--tone) 18%, transparent); color: var(--tone); }
 .person summary .pic .ic { width: 28px; height: 28px; }
 .person summary > b { grid-area: name; align-self: end; font-size: var(--t-3); font-weight: 700; letter-spacing: -.01em; }
-.person summary > span { grid-area: line; align-self: start; color: var(--text-2); }
+.person summary > span { grid-area: line; align-self: start; color: var(--text-2); text-wrap: balance; }
 .person summary .plus { grid-area: plus; }
-.person.wide summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name plus" "line plus" "pic pic"; row-gap: 4px; }
-.person.wide .week { margin-top: 20px; }
+.person.wide summary { grid-template-areas: "pic name plus" "pic line plus" "week week week"; }
+.person.wide .week { grid-area: week; margin-top: 20px; }
 @media (min-width: 900px) {
-  .person.wide summary { grid-template-columns: minmax(200px, 3fr) minmax(0, 7fr) auto; grid-template-areas: "name pic plus" "line pic plus"; column-gap: 40px; }
-  .person.wide .week { margin: 0; }
+  .person.wide summary { grid-template-columns: auto minmax(180px, 3fr) minmax(0, 7fr) auto; grid-template-areas: "pic name week plus" "pic line week plus"; column-gap: 20px; }
+  .person.wide .week { margin: 0 0 0 24px; align-self: center; }
 }
 .person .more { margin: 0; padding: 0 24px 24px 100px; list-style: none; display: grid; gap: 8px; color: var(--text-2); }
 .person .more li { position: relative; padding-left: 18px; }
 .person .more li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); }
-.person.wide .more { padding-left: 24px; }
+.person.wide .more { padding-left: 100px; }
 .ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .plus { position: relative; width: 44px; height: 44px; border-radius: 50%; background: rgba(244,242,250,.08); flex: none; }
 .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background: var(--text); transition: transform .25s ease; }
@@ -147,7 +147,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .grp summary b { flex: 1; font-size: 18px; font-weight: 600; }
 .grp ul { list-style: none; margin: 0; padding: 4px 24px 24px 66px; display: grid; gap: 14px 40px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .grp li b { display: block; font-weight: 600; font-size: 17px; }
-.grp li span { display: block; color: var(--text-3); font-size: 15px; line-height: 1.45; }
+.grp li span { display: block; color: var(--text-2); font-size: 16px; line-height: 1.45; }
 
 /* ---------- Privacy: a quiet pause ---------- */
 .c-private { padding-top: var(--gap); text-align: center; display: grid; justify-items: center; gap: 16px; }
