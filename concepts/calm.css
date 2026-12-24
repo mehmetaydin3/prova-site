@@ -16,7 +16,7 @@
 
 /* ---------- First screen ---------- */
 .c-hero { min-height: 100svh; box-sizing: border-box; padding: clamp(104px, 16vh, 160px) var(--side) 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; }
-.c-hero h1 { margin: 0; max-width: 14ch; font-size: var(--t-1); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; }
+.c-hero h1 { margin: 0; max-width: 16ch; font-size: var(--t-1); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; }
 .c-hero h1 span { display: block; }
 .c-hero h1 .glow { background: linear-gradient(95deg, #8FA0FF 0%, #C9A6F5 45%, #FDBA6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em; }
 .c-hero .kick { margin: 0; font-size: var(--t-3); color: var(--text-2); font-weight: 500; }
@@ -103,7 +103,7 @@
 /* ---------- Five people ---------- */
 .c-people { padding: var(--gap) var(--side) 0; }
 .people { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 760px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .person { border-radius: 24px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--hairline); }
 .person.wide { grid-column: 1 / -1; }
 .person summary, .grp summary, .all summary, .safe summary { list-style: none; cursor: pointer; }
@@ -179,6 +179,11 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .c-q dd { margin: 8px 0 0; color: var(--text-2); }
 .c-q .back a { display: inline-flex; min-height: 44px; align-items: center; color: var(--text); font-weight: 600; }
 
+/* ---------- Narrow: close in on the marked bar ---------- */
+@media (max-width: 899px) {
+  .art-mark .paper { overflow: hidden; padding: 24px 0 32px; }
+  .art-mark .score { width: 200%; margin-left: -62%; }
+}
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
   .calm { --gap: 96px; --t-4: 18px; }
@@ -187,8 +192,7 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .hero-art .ipad-l { display: none; }
   .hero-art .iphone { --w: min(62vw, 280px); margin: 0; }
   .ch { gap: 28px; }
-  .art-mark .paper { overflow: hidden; padding: 20px 0; }
-  .art-mark .score { width: 210%; margin-left: -68%; }
+
   .person summary { padding: 20px; column-gap: 16px; }
   .week .wk-head, .week li { grid-template-columns: 52px minmax(0, 1fr) 64px; gap: 10px; }
   .week li em { font-size: 15px; }
