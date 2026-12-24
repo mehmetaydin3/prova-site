@@ -491,3 +491,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .stage[data-state^="teacher"] .tbar-t { display: none; }
 }
 .cd.on.lift { width: 34cqi; right: 2cqi; }
+.cd.on.lift { zoom: 1; width: 32cqi; right: 3cqi; top: 50%; translate: 0 -50%; scale: 1.55; transform-origin: 100% 50%; }
+.stage.lifted .sheet { filter: brightness(.8) saturate(.85); }
+.stage[data-state^="parent"] .cd.on.lift { zoom: 1; scale: 1.12; transform-origin: 50% 100%; width: auto; }
+@media (max-width: 899px) { .stage[data-state] .cd.on.lift { zoom: 1; left: auto; width: 46%; right: 10px; scale: 1.25; transform-origin: 100% 50%; } }
