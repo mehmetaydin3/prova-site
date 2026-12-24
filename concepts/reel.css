@@ -231,8 +231,11 @@
 .poster[data-mode="tangle"] .t-knot { opacity: calc(1 - var(--u, 0)); transition: opacity .3s; }
 .poster[data-mode="tangle"] .t-free { opacity: var(--u, 0); transition: opacity .3s; }
 /* In touch: two strands come together. */
-.mo .poster[data-mode="apart"] .t-split { transform: scaleY(1); transition: transform 1.6s var(--spring); }
-.mo .poster[data-mode="apart"].on .t-split { transform: scaleY(0); transition-delay: .5s; }
+.poster[data-mode="apart"] .t-one { opacity: 0; }
+.mo .poster[data-mode="apart"] .t-split { transform: scaleY(1); opacity: 1; transition: transform 1.5s var(--spring), opacity .4s var(--ease); }
+.mo .poster[data-mode="apart"].on .t-split { transform: scaleY(.08); opacity: 0; transition-delay: .5s, 1.5s; }
+.mo .poster[data-mode="apart"] .t-one { transition: opacity .4s var(--ease); }
+.mo .poster[data-mode="apart"].on .t-one { opacity: 1; transition-delay: 1.45s; }
 .film-on .reel .track { position: relative; }
 @media (max-width: 899px) {
   .thread { top: auto; bottom: 8px; height: 90px; }
@@ -251,4 +254,4 @@
 .mo .melody.in span { opacity: 1; transform: translateY(calc(var(--lift) * 10px)); transition-delay: calc(.5s + var(--k) * .16s); }
 .melody.rise { opacity: 1 !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .staff .sl, .notes i, .melody span, .thread path, .thread g { animation: none !important; transition: none !important; } }
-html:not(.mo) .t-split { transform: scaleY(0); }
+html:not(.mo) .t-split { opacity: 0; } html:not(.mo) .poster[data-mode="apart"] .t-one { opacity: 1; }
