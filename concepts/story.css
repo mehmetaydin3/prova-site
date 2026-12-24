@@ -70,7 +70,6 @@
   .stage { gap: 1.5rem; padding-top: 5.25rem; }
   .s-open h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
   .s-open .kick { font-size: 1.35rem; }
-  .s-open .big-cta { justify-self: stretch; }
   .dev { --ph: min(52svh, 34rem); }
   .mo .stage { align-content: start; }
   .mo .dev { --ph: min(calc(100svh - 22.5rem), 34rem); }
@@ -178,6 +177,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 /* ---------- Narrow ---------- */
 @media (max-width: 560px) {
   .story-page { font-size: 1.125rem; }
+  .s-open .big-cta { justify-self: stretch; }
 }
 @media (prefers-reduced-motion: reduce) { .story-page *, .story-page *::before { transition: none !important; animation: none !important; } }
 html:not(.mo) .story-page * { animation: none !important; }
