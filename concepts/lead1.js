@@ -1,6 +1,7 @@
 /* Version 1: the page arrives as paper, comes up clean, and changes for whoever is looking. */
 (() => {
   const html = document.documentElement, mo = html.classList.contains('mo');
+  const single = document.body.classList.contains('ver-b');
   const stage = document.querySelector('.stage'); if (!stage) return;
   const cards = [...stage.querySelectorAll('.cd')];
   const stories = [...document.querySelectorAll('.story')];
@@ -31,7 +32,7 @@
       clearInterval(clockT);
       const clk = stage.querySelector('.c-tools.on [data-clock]');
       if (clk && mo) { let sec = 12 * 60 + 40; clockT = setInterval(() => { sec++; clk.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }, 1000); }
-      if (s === 'solo-1') scan();
+      if (s === 'solo-1' || s === 'b-1') scan();
       stopSound();
     };
     if (mo && wasParent !== isParent && state) { stage.classList.add('morph'); setTimeout(() => { apply(); setTimeout(() => stage.classList.remove('morph'), 60); }, 220); }
@@ -46,12 +47,13 @@
       person = p;
       html.dataset.for = p;
       document.querySelectorAll('[data-choose]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choose === p)));
-      stories.forEach((st) => { st.hidden = st.dataset.for !== p; });
-      document.querySelectorAll('.cl-h, .teacher-note').forEach((el) => { el.hidden = el.dataset.for !== p && !(el.classList.contains('cl-h') && false); });
-      document.querySelectorAll('.cl-h').forEach((el) => { el.hidden = el.dataset.for !== p; });
-      document.querySelector('.teacher-note').hidden = p !== 'parent';
-      stage.style.setProperty('--tone', TONE[p]);
-      document.querySelector('.stories').style.setProperty('--tone', TONE[p]);
+      if (!single) {
+        stories.forEach((st) => { st.hidden = st.dataset.for !== p; });
+        document.querySelectorAll('.cl-h').forEach((el) => { el.hidden = el.dataset.for !== p; });
+        const tn = document.querySelector('.teacher-note'); if (tn) tn.hidden = p !== 'parent';
+        stage.style.setProperty('--tone', TONE[p]);
+        document.querySelector('.stories').style.setProperty('--tone', TONE[p]);
+      }
       const sel = document.querySelector('[data-forbar]'); if (sel) sel.value = p;
       if (window.provaFilter) { window.provaFilter.quiet = true; window.provaFilter(p, false); window.provaFilter.quiet = false; }
       const u = new URL(location.href); if (p === 'all') u.searchParams.delete('for'); else u.searchParams.set('for', p);
@@ -69,6 +71,13 @@
   const sel = document.querySelector('[data-forbar]');
   if (sel) sel.addEventListener('change', () => setPerson(sel.value, { animate: true }));
 
+  document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
+    if (window.provaFilter) { window.provaFilter.quiet = true; window.provaFilter(b.dataset.person, false); window.provaFilter.quiet = false; }
+    document.querySelectorAll('[data-jump]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const t = document.getElementById('s-' + b.dataset.jump);
+    if (t) { t.scrollIntoView({ behavior: mo ? 'smooth' : 'auto', block: 'center' }); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  }));
+
   // ---------- Steps drive the page ----------
   let stepIO, inHero = true;
   const curStep = () => { const c = document.querySelector('.story:not([hidden]) .step.cur'); return c && c.dataset.state; };
@@ -82,7 +91,7 @@
     }), { rootMargin: '-42% 0px -42% 0px' });
     document.querySelectorAll('.story:not([hidden]) .step').forEach((s) => stepIO.observe(s));
   };
-  const top = document.querySelector('.hero1'), chooser = document.querySelector('.chooser');
+  const top = document.querySelector('.hero1'), chooser = document.querySelector('.chooser') || document.querySelector('.bring');
   const heroIO = new IntersectionObserver((es) => {
     const vis = es.some((e) => e.isIntersecting);
     if (vis) { inHero = true; document.querySelectorAll('.step.cur').forEach((s) => s.classList.remove('cur')); setState(heroZone()); }
@@ -156,6 +165,6 @@
 
   // ---------- Start ----------
   const q = new URLSearchParams(location.search).get('for');
-  setPerson(q || 'all');
+  setPerson(single ? 'all' : (q || 'all'));
   scan();
 })();
