@@ -3,7 +3,8 @@
 
 /* ---------- Engraved music ---------- */
 .engraved { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
-.engraved .definition-scale { color: inherit; }
+.engraved .definition-scale, .engraved g { color: inherit; }
+.engraved .note { min-height: 0; margin: 0; font-size: inherit; display: inline; }
 .ink-dark { color: var(--ink); }
 
 /* ---------- The five doors ---------- */

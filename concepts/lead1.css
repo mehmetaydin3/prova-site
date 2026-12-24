@@ -10,7 +10,7 @@
 .j-copy { grid-column: 1; grid-row: 1; min-width: 0; }
 .j-stage { grid-column: 2; grid-row: 1; position: sticky; top: 72px; height: calc(100svh - 72px); display: grid; place-items: center; align-self: start; min-width: 0; z-index: 2; }
 .hero1 { display: grid; gap: 22px; align-content: center; min-height: calc(100svh - 150px); padding-top: 110px; }
-.hero1 .big { font-size: clamp(46px, min(5.6vw, 11vh), 104px); line-height: .96; }
+.hero1 .big { font-size: clamp(40px, min(4.2vw, 9vh), 80px); line-height: .98; }
 .hero1 .lede { max-width: 30ch; }
 .hero1 .notify { width: min(100%, 420px); }
 .ver-1 .kicker { color: var(--text-2); }
@@ -76,7 +76,7 @@
 .sh-music { position: relative; }
 .mus { color: #14121A; } .mus-nacht { display: none; }
 .mk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.mk path { fill: none; stroke-width: .5cqi; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.2s var(--slow) .25s; }
+.mk path { opacity: 0; fill: none; stroke-width: .5cqi; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.2s var(--slow) .25s; }
 .mk-own path, .mk-exc path { stroke: #2A48F7; } .mk-teach path { stroke: #E5891C; }
 .mk-txt { position: absolute; left: 76%; top: 8%; color: #E5891C; font: italic 600 2cqi/1 "Marker Felt", "Segoe Print", cursive; opacity: 0; transition: opacity .5s .9s; }
 .scanline, .corner { position: absolute; pointer-events: none; opacity: 0; }
@@ -143,7 +143,7 @@
 .stage[data-state^="audition"] .mus-minuet { display: none; } .stage[data-state^="audition"] .mus-nacht { display: block; }
 .stage:is([data-state="all-1"], [data-state="solo-2"]) .mk-own path,
 .stage:is([data-state^="student"], [data-state="parent-1"]) .mk-teach path,
-.stage:is([data-state="audition-1"], [data-state="audition-2"]) .mk-exc path { stroke-dashoffset: 0; }
+.stage:is([data-state="audition-1"], [data-state="audition-2"]) .mk-exc path { stroke-dashoffset: 0; opacity: 1; }
 .stage:is([data-state^="student"], [data-state="parent-1"]) .mk-teach-t { opacity: 1; }
 .stage[data-state="teacher-1"] .st-chip { opacity: 1; transform: none; }
 .mo .stage[data-state="teacher-1"] .fan i { animation: fan 1.6s var(--slow) both; }
