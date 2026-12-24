@@ -150,7 +150,8 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .story-page { font-size: 1.125rem; }
   .s-hero { min-height: 0; padding-top: 6rem; }
   .s-hero .big-cta { justify-self: stretch; }
-  .sn { padding: 5.5rem var(--pad) 8svh; gap: 1.5rem; }
+  .sn { padding: 5.5rem var(--pad) 8svh; grid-template-rows: auto auto; align-content: center; gap: 2.5rem; }
+  .sn .cap { font-size: clamp(2.4rem, 10vw, 3.2rem); }
   .sn .snip { width: 100%; }
   .sn .snip.tall { height: auto; width: 100%; max-height: 100%; }
 }
