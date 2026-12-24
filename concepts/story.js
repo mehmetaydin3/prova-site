@@ -16,16 +16,25 @@
     if (!mo || !film || getComputedStyle(film).display === 'none') return;
     const r = story.getBoundingClientRect(), span = r.height - innerHeight;
     const p = cl(-r.top / span);
-    pic.style.setProperty('--ring', cl(p / 0.14).toFixed(3));
-    pic.style.setProperty('--rec', cl((p - 0.25) / 0.18).toFixed(3));
-    pic.style.setProperty('--pin', cl((p - 0.5) / 0.1).toFixed(3));
-    pic.style.setProperty('--cmp', cl((p - 0.75) / 0.1).toFixed(3));
-    const s = Math.min(4, Math.floor(p * 4) + 1);
+    root.style.setProperty('--hp', cl(scrollY / (innerHeight * .55)).toFixed(3));
+    pic.style.setProperty('--in', cl(1.15 - r.top / innerHeight).toFixed(3));
+    pic.style.setProperty('--ring', cl(p / 0.1).toFixed(3));
+    pic.style.setProperty('--rec', cl((p - 0.2) / 0.14).toFixed(3));
+    pic.style.setProperty('--pin', cl((p - 0.4) / 0.08).toFixed(3));
+    pic.style.setProperty('--cmp', cl((p - 0.6) / 0.1).toFixed(3));
+    pic.style.setProperty('--app', cl((p - 0.8) / 0.1).toFixed(3));
+    const s = Math.min(5, Math.floor(p * 5) + 1);
     if (film.dataset.s !== String(s)) film.dataset.s = s;
   };
   let raf = 0;
   const tick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); drive(); }); };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); onScroll(); drive();
+  // Keyboard: tabbing to a play button brings its scene into view.
+  if (film) film.querySelectorAll('.pls.live .pl').forEach((b) => b.addEventListener('focus', () => {
+    if (!mo || film.dataset.s === '4') return;
+    const top = story.getBoundingClientRect().top + scrollY, span = story.offsetHeight - innerHeight;
+    scrollTo({ top: top + span * 0.7, behavior: 'instant' });
+  }));
 
   // Who it's for: a tap lights that person's tools.
   const who = document.querySelector('.s-who');
@@ -35,7 +44,7 @@
       const on = b.getAttribute('aria-pressed') !== 'true', k = b.dataset.who;
       who.querySelectorAll('.who').forEach((x) => x.setAttribute('aria-pressed', x === b && on ? 'true' : 'false'));
       if (on) who.dataset.who = k; else delete who.dataset.who;
-      who.querySelectorAll('.tools li').forEach((li) => li.classList.toggle('dim', on && !li.dataset.for.split(' ').includes(k)));
+      who.querySelectorAll('.tools li').forEach((li) => li.classList.toggle('hi', on && li.dataset.for.split(' ').includes(k)));
       if (lock) lock.classList.toggle('lit', on && k === 'parent');
       line.textContent = on ? b.dataset.line : '';
     }));
@@ -49,8 +58,11 @@
   let ac = null, bus = null, playing = null, voices = [], endT = 0;
   const NOTE = { G3: 196, A3: 220, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, 'F#4': 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, 'F#5': 739.99, G5: 783.99 };
   // [note, beats] for bars 1 to 4; bass under each bar.
-  const MEL = [['D5',1],['G4',.5],['A4',.5],['B4',.5],['C5',.5],['D5',1],['G4',1],['G4',1],['E5',1],['C5',.5],['D5',.5],['E5',.5],['F#5',.5],['G5',1],['G4',1],['G4',1]];
-  const BASS = [[['G3','B3','D4'],2],[['A3'],1],[['B3'],3],[['C4'],3],[['B3'],3]];
+  // [note, beats] for bars 1 to 5; bar 5 is the ringed bar ("Quieter here.").
+  const MEL = [['D5',1],['G4',.5],['A4',.5],['B4',.5],['C5',.5],['D5',1],['G4',1],['G4',1],['E5',1],['C5',.5],['D5',.5],['E5',.5],['F#5',.5],['G5',1],['G4',1],['G4',1],
+               ['C5',1],['D5',.5],['C5',.5],['B4',.5],['A4',.5]];
+  const RING = 16;
+  const BASS = [[['G3','B3','D4'],2],[['A3'],1],[['B3'],3],[['C4'],3],[['B3'],3],[['A3'],3]];
   const ensure = () => {
     if (ac) return true;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
@@ -78,10 +90,11 @@
       if (!steady && i === 8) t += .7;                     // loses the place after bar 2
       if (!steady && n === 'F#5') { tone(NOTE.F5, t, .25, .5); t += .32; } // wrong note, then the right one
       const jitter = steady ? 1 : .75 + r() * .6;
-      tone(NOTE[n], t, b * beat, steady ? (b === 1 ? .95 : .78) : .45 + r() * .5);
+      const hot = i >= RING;                                  // last month: loud there; tonight: brought down
+      tone(NOTE[n], t, b * beat, steady ? (hot ? .34 : (b === 1 ? .95 : .78)) : (hot ? 1.15 : .36 + r() * .34));
       t += b * beat * jitter;
     });
-    BASS.forEach(([ns, b]) => { ns.forEach((n) => tone(NOTE[n], bt, b * beat, steady ? .42 : .32)); bt += b * beat * (steady ? 1 : 1.12); });
+    BASS.forEach(([ns, b], j) => { ns.forEach((n) => tone(NOTE[n], bt, b * beat, j === 5 ? (steady ? .2 : .5) : (steady ? .42 : .3))); bt += b * beat * (steady ? 1 : 1.12); });
     return Math.max(t, bt) - ac.currentTime;
   };
   const stopSound = () => {
