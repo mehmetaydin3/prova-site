@@ -301,3 +301,20 @@ html:not(.mo) .t-split { opacity: 0; } html:not(.mo) .poster[data-mode="apart"] 
 .mo .poster[data-key="further"].on .compare { opacity: 1; transform: none; transition-delay: .9s; }
 @media (max-width: 899px) { .compare { width: 100%; padding: 16px; } .t-lab b { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .compare, .take, .t-ph { animation: none !important; transition: none !important; } .mo .poster[data-key="further"] .compare { opacity: 1; transform: none; } }
+
+/* ---------- Round 15 ---------- */
+/* Opening: room for descenders under the long headline, a centred phone that shows more of itself. */
+.mo .hero .mask .ln { padding-bottom: .22em; margin-bottom: -.22em; }
+.film-on .riser { translate: -50% calc((1 - var(--hp, 0)) * 70% - 10%); }
+.film-on .riser .iphone { transform: scale(calc(.94 + var(--hp, 0) * .06)); transform-origin: 50% 100%; }
+/* Further: the sweep follows the sound while it plays, and the playing take says so. */
+.compare.sounding .take[data-take] .t-ph { animation: none; opacity: 0; }
+.mo .compare.sounding[data-playing="first"] .take[data-take="first"] .t-ph,
+.mo .compare.sounding[data-playing="tonight"] .take[data-take="tonight"] .t-ph,
+html:not(.mo) .compare.sounding[data-playing="first"] .take[data-take="first"] .t-ph,
+html:not(.mo) .compare.sounding[data-playing="tonight"] .take[data-take="tonight"] .t-ph { animation: t-sweep var(--sweep, 6s) linear both; }
+.compare.sounding .t-btns button[aria-pressed="true"]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 2px; background: currentColor; }
+.cmp-status { min-height: 0; color: var(--text-3); font-size: 13px; }
+.cmp-status:empty { display: none; }
+/* Phones: the concept switcher sits under the menu and scrolls away, so it never covers a caption. */
+@media (max-width: 899px) { .switch { position: absolute; top: 70px; bottom: auto; } }
