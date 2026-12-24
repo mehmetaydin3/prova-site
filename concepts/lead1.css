@@ -583,3 +583,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .ver-b .bring { grid-row: 3; } .ver-b .stories { grid-row: 4; }
   .ver-b .step { min-height: 40svh; }
 }
+@media (max-width: 899px) {
+  .ver-b .stage:is([data-state="b-4"], [data-state="b-5"]) .sh-music { opacity: .12; }
+  .ver-b .bx-cmt { font-size: 12px !important; background: rgba(255,255,255,.94); border-radius: 8px; padding: 4px 6px; }
+}
