@@ -1,0 +1,301 @@
+{
+ "_note": "One list for every homepage version. Only what is on in the release build. Placeholder until the value proposition table arrives; swap the entries, keep the shape.",
+ "types": [
+  {
+   "id": "solo",
+   "label": "On your own",
+   "short": "On your own"
+  },
+  {
+   "id": "audition",
+   "label": "Preparing an audition",
+   "short": "Audition"
+  },
+  {
+   "id": "student",
+   "label": "With a teacher",
+   "short": "With a teacher"
+  },
+  {
+   "id": "teacher",
+   "label": "Teaching",
+   "short": "Teaching"
+  },
+  {
+   "id": "parent",
+   "label": "For parents",
+   "short": "Parents"
+  }
+ ],
+ "groups": [
+  {
+   "id": "music",
+   "title": "Your music",
+   "items": [
+    {
+     "t": "Bring your own music.",
+     "d": "Scan a page, add a PDF or link a YouTube video.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "Keep your library where it is.",
+     "d": "Already keep your music in another app? Add a PDF of the piece you’re working on.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "Mark it up.",
+     "d": "Write on your music with a finger or Apple Pencil.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "One place for each piece.",
+     "d": "Your music, markings, notes and recordings, for each piece or excerpt.",
+     "for": [
+      "solo",
+      "audition",
+      "student"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Practice",
+   "items": [
+    {
+     "t": "Leave yourself the next step.",
+     "d": "A note, steps and a target time on each piece.",
+     "for": [
+      "solo",
+      "audition"
+     ]
+    },
+    {
+     "t": "Everything on one screen.",
+     "d": "Your music, a timer, a tuner and a recorder.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "See where the time went.",
+     "d": "Minutes on each piece and excerpt, by week, month or year, and the days you practiced.",
+     "for": [
+      "solo",
+      "audition",
+      "student"
+     ]
+    },
+    {
+     "t": "On iPhone, iPhone Duo and iPad.",
+     "d": "Practice on whichever you have with you.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher",
+      "parent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recordings",
+   "title": "Recordings",
+   "items": [
+    {
+     "t": "Record and listen back.",
+     "d": "Record the part you’re working on and hear it the moment you stop.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "Hear this week against last.",
+     "d": "Your recordings stay with the piece, so you can play an older take and tonight’s.",
+     "for": [
+      "solo",
+      "audition",
+      "student"
+     ]
+    },
+    {
+     "t": "Private until you share.",
+     "d": "Nobody hears a recording until you share it.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "parent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lessons",
+   "title": "With a teacher",
+   "items": [
+    {
+     "t": "Nothing to remember.",
+     "d": "Lesson notes and steps are there when you practice.",
+     "for": [
+      "student",
+      "parent"
+     ]
+    },
+    {
+     "t": "Show the hard part.",
+     "d": "Record it, mark up to three spots and send it.",
+     "for": [
+      "student",
+      "audition",
+      "parent"
+     ]
+    },
+    {
+     "t": "See exactly what they mean.",
+     "d": "Comments sit on the spot in your recording, and marks sit on your music.",
+     "for": [
+      "student",
+      "audition"
+     ]
+    },
+    {
+     "t": "You choose what they hear.",
+     "d": "A teacher sees your pieces and practice time, and only the recordings you share.",
+     "for": [
+      "student",
+      "parent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "title": "Teaching",
+   "items": [
+    {
+     "t": "See the week first.",
+     "d": "Days, minutes and pieces for each student, before the lesson.",
+     "for": [
+      "teacher"
+     ]
+    },
+    {
+     "t": "Set the week in a few taps.",
+     "d": "Send a piece with steps, a target time and the music.",
+     "for": [
+      "teacher"
+     ]
+    },
+    {
+     "t": "Say it once.",
+     "d": "Your comment stays on the spot it’s about, for every practice after.",
+     "for": [
+      "teacher"
+     ]
+    },
+    {
+     "t": "Listen when it suits you.",
+     "d": "Shared recordings and questions wait in one list.",
+     "for": [
+      "teacher"
+     ]
+    },
+    {
+     "t": "You decide who joins.",
+     "d": "Share one class code and approve each student.",
+     "for": [
+      "teacher",
+      "parent"
+     ]
+    },
+    {
+     "t": "Room for your own playing.",
+     "d": "A practice space for your own pieces.",
+     "for": [
+      "teacher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Privacy and safety",
+   "items": [
+    {
+     "t": "No strangers.",
+     "d": "Students can’t see or message other students, and there’s no public feed.",
+     "for": [
+      "student",
+      "teacher",
+      "parent"
+     ]
+    },
+    {
+     "t": "No ads, no tracking.",
+     "d": "",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher",
+      "parent"
+     ]
+    },
+    {
+     "t": "Report and block.",
+     "d": "Anyone can report or block from a conversation, and every report goes to the Prova team.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher",
+      "parent"
+     ]
+    },
+    {
+     "t": "Made for 13 and up.",
+     "d": "Each player has their own account. Prova has no parent account.",
+     "for": [
+      "parent",
+      "student",
+      "teacher"
+     ]
+    },
+    {
+     "t": "Yours to delete.",
+     "d": "Delete your account and everything in it from Profile.",
+     "for": [
+      "solo",
+      "audition",
+      "student",
+      "teacher",
+      "parent"
+     ]
+    }
+   ]
+  }
+ ]
+}
