@@ -32,7 +32,7 @@
       if (s === 'solo-1' || s === 'b-1') scan();
       stopSound();
     };
-    if (mo && wasParent !== isParent && state) { stage.classList.add('morph'); setTimeout(() => { apply(); setTimeout(() => stage.classList.remove('morph'), 60); }, 220); }
+    if (wasParent !== isParent && state) { stage.classList.add('morph'); setTimeout(() => { apply(); setTimeout(() => stage.classList.remove('morph'), 80); }, mo ? 220 : 0); }
     else apply();
   };
 

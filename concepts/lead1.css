@@ -442,3 +442,13 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
 .wk em { justify-self: end; white-space: nowrap; font-size: 1.15cqi; }
 .stage[data-state^="parent"] .mus-minuet .engraved { clip-path: inset(0 0 51% 0); margin-bottom: -24.5%; }
 .stage[data-state^="parent"] .chev { width: 2cqi; height: 2cqi; border-width: 0 .5cqi .5cqi 0; translate: 0 -.8cqi; }
+/* Switching to and from the teen's phone happens behind the fade, never as a giant in-between shape */
+.stage.morph .st-dev { transition: none !important; }
+.j-stage { overflow: clip; overflow-clip-margin: 60px; }
+/* Phones: the iPhone leads, the words follow under it */
+@media (max-width: 899px) {
+  .j-stage { grid-row: 1; padding-top: 66px; }
+  .hero1 { grid-row: 2; padding-top: 18px; }
+  .stories { grid-row: 3; }
+  .step { scroll-margin-top: 300px; }
+}
