@@ -421,3 +421,10 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .chooser .ch { min-height: 42px; font-size: 15px; padding: 0 14px 0 11px; }
   .ch-say { font-size: 15px; }
 }
+/* Round 2 fixes */
+.hero1 .big { font-size: clamp(38px, min(3.7vw, 8.2vh), 70px); } .hero1 .big .ln { white-space: nowrap; }
+.chooser .ch::before { position: static; inset: auto; }
+.st-body { grid-template-columns: 73% minmax(0, 1fr); }
+.sheet { padding: 3.4cqi 4.4cqi 2cqi; }
+.sh-head { margin-bottom: 1.8cqi; }
+@media (max-width: 899px) { .hero1 .big { font-size: clamp(30px, 9vw, 64px); } }
