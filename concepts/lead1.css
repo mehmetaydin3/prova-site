@@ -216,3 +216,37 @@
 
 @media (prefers-reduced-motion: reduce) { .stage *, .step { animation: none !important; transition: none !important; } }
 .forbar[hidden] { display: none; }
+
+/* Phones: the page and the moment side by side, at sizes you can read. */
+@media (max-width: 899px) {
+  .ver-1 .nav .cta { white-space: nowrap; padding: 0 14px; }
+  .forbar select { max-width: 150px; text-overflow: ellipsis; }
+  .step { scroll-margin-top: 330px; }
+  .stage[data-state] .st-dev { width: 100%; aspect-ratio: auto; padding: 10px; border-radius: 22px; }
+  .stage[data-state] .st-dev::before { display: none; }
+  .stage[data-state] .st-bar { height: 26px; padding: 0 6px; font-size: 12px; }
+  .stage[data-state] .st-chip { font-size: 10px; padding: 2px 8px; }
+  .stage[data-state] .st-body { grid-template-columns: 54% 1fr; grid-template-rows: none; gap: 8px; height: auto; padding: 0; }
+  .stage[data-state] .sheet { height: 210px; padding: 10px 10px 6px; border-radius: 10px; max-height: none; }
+  .stage[data-state] .sh-head { margin-bottom: 6px; } .stage[data-state] .sh-head b { font-size: 14px; } .stage[data-state] .sh-head span { font-size: 9px; }
+  .stage[data-state^="parent"] .mus-minuet .engraved { clip-path: none; margin-bottom: 0; }
+  .stage[data-state] .side { gap: 6px; max-height: 210px; }
+  .stage[data-state] .cd { padding: 9px 10px; border-radius: 11px; font-size: 12px; line-height: 1.35; }
+  .stage[data-state] .cd-k { font-size: 9.5px; margin-bottom: 3px; } .stage[data-state] .cd-s { font-size: 10.5px; margin-top: 3px; }
+  .stage[data-state] .cd-steps { gap: 3px; margin-top: 5px; } .stage[data-state] .cd-steps li::before { width: 10px; height: 10px; }
+  .stage[data-state] .wv { height: 20px; } .stage[data-state] .tk { font-size: 11px; padding: 5px 6px; margin-top: 4px; border-radius: 8px; gap: 2px 6px; }
+  .stage[data-state] .tk .wv { height: 16px; } .stage[data-state] .tk .pl { width: 16px; height: 16px; }
+  .stage[data-state] .tk .pl::after { border-left-width: 6px; border-top-width: 4px; border-bottom-width: 4px; }
+  .stage[data-state] .cd-list li { padding: 4px 6px; border-radius: 6px; } .stage[data-state] .cd-list b { font-size: 11px; } .stage[data-state] .cd-list span { font-size: 10px; }
+  .stage[data-state] .mins li { grid-template-columns: 60px 1fr auto; font-size: 10.5px; gap: 5px; } .stage[data-state] .mins i { height: 6px; }
+  .stage[data-state] .wk li { grid-template-columns: 36px 1fr auto; font-size: 10.5px; gap: 4px; } .stage[data-state] .wk .d i { width: 8px; height: 8px; } .stage[data-state] .wk .d { gap: 2px; }
+  .stage[data-state] .pin { width: 9px; height: 9px; top: -4px; } .stage[data-state] .ph { width: 2px; }
+  .stage[data-state] .cmt { padding: 6px 7px; border-radius: 7px; margin-top: 5px; } .stage[data-state] .cmt span { font-size: 9.5px; }
+  .stage[data-state] .bravo { padding: 2px 9px; font-size: 11px; margin-top: 5px; }
+  .stage[data-state] .bars7 { height: 40px; gap: 4px; } .stage[data-state] .speeds span { font-size: 10px; padding: 2px 7px; }
+  .stage[data-state] .c-tools.on { gap: 4px; } .stage[data-state] .tl { font-size: 9px; } .stage[data-state] .tl b, .stage[data-state] .tl-t { font-size: 14px; }
+  .stage[data-state] .tl.rec i { width: 18px; height: 18px; } .stage[data-state] .needle { width: 2px; height: 14px; }
+  .stage[data-state] .mk path { stroke-width: 2px; } .stage[data-state] .mk-txt { font-size: 10px; }
+  .stage[data-state] .scanline { height: 30%; }
+  .stage.paper .sheet { transform: rotate(-4deg) scale(1.04) translate(10%, 2%); }
+}
