@@ -2,7 +2,7 @@
    Type in rem, one 8px rhythm, colour belongs to the story only. */
 @property --tone { syntax: '<color>'; inherits: true; initial-value: #8FA0FF; }
 .story-page {
-  --t-1: clamp(2.6rem, 8.6vw, 6.25rem);
+  --t-1: clamp(2.6rem, calc(3rem + 3.2vw), 5.5rem);
   --t-2: clamp(2.4rem, 6.2vw, 5rem);
   --t-3: clamp(1.25rem, 1.8vw, 1.6rem);
   --gap: clamp(7rem, 18vh, 13rem);
@@ -27,19 +27,21 @@
 .engraved { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
 .engraved .definition-scale, .engraved g, .engraved .note { color: inherit; }
 .engraved .note { min-height: 0; margin: 0; font-size: inherit; display: inline; }
-.score { width: var(--zoom); margin-left: var(--shift); }
+.sc { width: var(--zoom); margin-left: var(--shift); }
 
 /* ---------- First screen: the headline, and the line of music that starts the story ---------- */
-.s-hero { min-height: 100svh; box-sizing: border-box; padding-top: clamp(7rem, 18vh, 11rem); display: grid; grid-template-rows: auto 1fr; gap: 2rem; }
+.s-hero { min-height: 100svh; box-sizing: border-box; padding-top: clamp(6.5rem, 15vh, 9rem); display: grid; grid-template-rows: auto 1fr; gap: 2rem; }
 .hero-copy { display: grid; gap: 1.5rem; justify-items: start; }
 .s-hero h1 { margin: 0; font-size: var(--t-1); line-height: .98; letter-spacing: -.045em; font-weight: 750; max-width: 13ch; }
+@media (min-width: 1100px) { .s-hero h1 { max-width: none; } }
 .s-hero h1 span { display: block; }
 .grad { background: linear-gradient(95deg, #8FA0FF 0%, #C9A6F5 45%, #FDBA6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em; }
 .s-hero .kick { margin: 0; font-size: var(--t-3); color: var(--text-2); font-weight: 500; }
 .s-hero .big-cta { min-height: 3.5rem; padding: 0 2rem; font-size: 1.125rem; }
+.hero-line .sc { --zoom: 104%; --shift: -2%; }
 .hero-line { align-self: end; margin: 0 calc(-1 * var(--pad)); overflow: hidden; color: #EDEBF5; padding-bottom: 2rem;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.mo .hero-line .score { animation: slide 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.mo .hero-line .sc { animation: slide 1.6s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes slide { from { transform: translateX(6%); opacity: 0; } }
 
 /* ---------- The story ---------- */
@@ -65,10 +67,10 @@
 /* the one picture; --ring --rec --pin --cmp run 0 to 1 */
 .pic { --ring: 1; --rec: 0; --pin: 0; --cmp: 0; position: absolute; inset: 0; }
 .pic > * { position: absolute; }
-.staff { left: 0; right: 0; top: 54%; transform: translateY(-50%); color: #EDEBF5; overflow: hidden; }
-.staff .definition-scale { opacity: calc(1 - .82 * var(--rec)); }
-.staff { opacity: calc(1 - var(--cmp)); }
-.staff .ring { fill: none; stroke: #E5484D !important; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--ring)); }
+.mus { left: 0; right: 0; top: 54%; transform: translateY(-50%); color: #EDEBF5; overflow: hidden; }
+.mus .definition-scale { opacity: calc(1 - .82 * var(--rec)); }
+.mus { opacity: calc(1 - var(--cmp)); }
+.mus .ring { fill: none; stroke: #E5484D !important; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--ring)); }
 .take { left: 0; right: 0; top: 54%; height: var(--wh); transform: translateY(-50%); color: var(--tone); clip-path: inset(0 calc((1 - var(--rec)) * 100%) 0 0); opacity: calc(1 - var(--cmp)); }
 .bars { display: block; width: 100%; height: 100%; }
 .bars rect { fill: currentColor; }
