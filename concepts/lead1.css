@@ -587,3 +587,9 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .ver-b .stage:is([data-state="b-4"], [data-state="b-5"]) .sh-music { opacity: .12; }
   .ver-b .bx-cmt { font-size: 12px !important; background: rgba(255,255,255,.94); border-radius: 8px; padding: 4px 6px; }
 }
+/* Phones: everything in a lifted panel grows together, names and the facts beside them */
+@media (max-width: 899px) {
+  .stage[data-state] .cd.on.lift { font-size: 11px; }
+  .stage[data-state] .cd.on.lift :is(b, em, span, small, p, li, strong, output) { font-size: inherit; }
+  .stage[data-state] .cd.on.lift .cd-k { font-size: 9.5px; }
+}
