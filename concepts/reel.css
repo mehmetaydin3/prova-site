@@ -364,3 +364,4 @@ html:not(.mo) .compare.sounding[data-playing="tonight"] .take[data-take="tonight
 }
 /* Phones: chapters take only the room they need, so there's no empty stretch after Further. */
 @media (max-width: 899px) { .poster { min-height: 0; } .poster:last-child { padding-bottom: 48px; } }
+.riser { position: relative; z-index: 3; }
