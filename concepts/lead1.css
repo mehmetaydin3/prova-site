@@ -250,3 +250,4 @@
   .stage[data-state] .scanline { height: 30%; }
   .stage.paper .sheet { transform: rotate(-4deg) scale(1.04) translate(10%, 2%); }
 }
+@media (min-width: 900px) { .st-body .side { zoom: 1.22; } .stage[data-state^="parent"] .st-body .side { zoom: 1; } }
