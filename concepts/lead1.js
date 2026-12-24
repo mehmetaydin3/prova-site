@@ -28,6 +28,9 @@
       stage.dataset.state = s; state = s;
       let n = 0;
       cards.forEach((c) => { const on = c.dataset.on.split(' ').includes(s); if (on) c.style.setProperty('--ci', n++); c.classList.toggle('on', on); });
+      let lifted = false;
+      cards.forEach((c) => { const l = c.classList.contains('on') && (c.dataset.lift || '').split(' ').includes(s); c.classList.toggle('lift', l); if (l) lifted = true; });
+      stage.classList.toggle('lifted', lifted);
       stage.querySelectorAll('.wk .d').forEach((d) => [...d.children].forEach((i, k) => i.style.setProperty('--k', k)));
       if (s === 'solo-1' || s === 'b-1') scan();
       stopSound();

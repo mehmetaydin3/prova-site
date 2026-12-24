@@ -457,3 +457,37 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .stage[data-state] .scr { grid-template-rows: 26px minmax(0, 1fr); }
 }
 @media (max-width: 899px) { .j-stage { box-shadow: 0 10px 12px -10px var(--night); } .hero1 { padding-top: 26px; } }
+
+/* ======================================================================
+   Round 3: the panel that matters lifts out of the device and grows
+   ====================================================================== */
+.cd.on.lift { position: absolute; z-index: 5; right: 3cqi; top: 50%; width: 46cqi; zoom: 1.6; translate: 0 -50%;
+  background: #26242B; box-shadow: 0 0 0 .1cqi rgba(255,255,255,.1), 0 3cqi 7cqi -1cqi rgba(0,0,0,.75), 0 0 8cqi -2cqi color-mix(in srgb, var(--tone, #A890FA) 45%, transparent);
+  animation: lift-in .8s var(--spring) both .15s; }
+@keyframes lift-in { from { opacity: 0; transform: translateY(3cqi) scale(.9); } }
+.stage.lifted .sheet { filter: brightness(.62) saturate(.8); transform: scale(.97); transform-origin: 30% 50%; }
+.stage.lifted .side > .cd.on:not(.lift) { opacity: .35; }
+.stage.lifted .tbar { opacity: .5; }
+.stage[data-state^="parent"] .cd.on.lift { right: 6cqi; left: 6cqi; width: auto; top: auto; bottom: 8cqi; translate: none; zoom: 1.15; }
+/* Teaching: the studio bar, not the practice timer */
+.tbar-t { display: none; }
+.stage[data-state^="teacher"] .tbar:not(.tbar-t) { display: none; }
+.stage[data-state^="teacher"] .tbar-t { display: flex; }
+.tt-k { color: #9C98AE; font-size: 1.25cqi; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.tt-who { display: flex; } .tt-who i { display: grid; place-items: center; width: 3.6cqi; aspect-ratio: 1; margin-left: -.8cqi; border-radius: 50%; background: var(--c); color: #0B0A12; font-size: 1.4cqi; font-style: normal; font-weight: 750; box-shadow: 0 0 0 .3cqi #232127; }
+.tt-who i:first-child { margin-left: 0; }
+.tt-n { font-size: 1.5cqi; } .tt-sp { flex: 1; }
+.tt-b { padding: 1.2cqi 2.2cqi; border-radius: 99px; background: #3A3840; font-size: 1.5cqi; font-weight: 600; } .tt-b b { margin-left: .4cqi; padding: .1cqi .7cqi; border-radius: 99px; background: #FD7267; color: #0B0A12; }
+.tt-b.on { background: #F2F0F7; color: #0B0A12; }
+/* The scale fits the page; the slur's word sits clear above it */
+.stage[data-state^="audition"] .sh-music { width: 84%; margin-inline: auto; }
+.mk-txt { top: -13%; left: 62%; }
+/* Phones */
+@media (max-width: 899px) {
+  .j-stage { box-shadow: none; background: linear-gradient(var(--night) 85%, transparent); }
+  .hero1 { padding-top: 30px; }
+  .step { min-height: 30svh; } .step:last-child { min-height: 0; padding-bottom: 36px; }
+  .stage[data-state] .cd.on.lift { zoom: 1.2; right: 8px; left: 30%; width: auto; top: 50%; translate: 0 -50%; bottom: auto; }
+  .stage[data-state^="teacher"] .tbar-t { display: none; }
+}
+.cd.on.lift { width: 34cqi; right: 2cqi; }
