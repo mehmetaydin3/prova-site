@@ -14,7 +14,7 @@
     if (!mo || !stage || getComputedStyle(wrap).display === 'none') return;
     let cur = 1;
     if (innerWidth < 900) {
-      const line = innerHeight * 0.8;
+      const line = innerHeight * 0.72;
       steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) cur = i + 1; });
     } else {
       let best = Infinity, mid = innerHeight / 2;

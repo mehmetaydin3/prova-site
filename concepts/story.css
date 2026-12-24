@@ -67,9 +67,10 @@
 @media (max-width: 899px) {
   .mo .stage-wrap { display: block; position: sticky; top: 64px; z-index: 3; margin: 0 calc(-1 * var(--pad)); padding: 12px var(--pad) 20px; background: linear-gradient(var(--night) 85%, transparent); }
   .mo .steps { gap: 0; }
-  .mo .step { display: block; min-height: 72svh; }
+  .mo .step { display: block; min-height: 50svh; }
+  .mo .steps { padding-bottom: 20svh; }
   .mo .st-static { display: none; }
-  .mo .step .st-copy { padding-top: 24px; }
+  .mo .step .st-copy { padding-top: 16px; }
 }
 
 /* stage */
