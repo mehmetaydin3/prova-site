@@ -1,34 +1,51 @@
 (function () {
   'use strict';
-  const mo = document.documentElement.classList.contains('mo');
-  const nav = document.querySelector('.nav');
-  const onScroll = () => nav && nav.classList.toggle('is-solid', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // One stage stays while the words pass; the step nearest the middle of the screen sets it.
-  const wrap = document.querySelector('.stage-wrap'), stage = wrap && wrap.querySelector('.stage');
-  const steps = [...document.querySelectorAll('.step')];
-  const set = (n) => { if (!stage || stage.dataset.s === String(n)) return; stage.dataset.s = n; wrap.dataset.s = n; };
-  if (wrap) wrap.dataset.s = '1';
-  const pick = () => {
-    if (!mo || !stage || getComputedStyle(wrap).display === 'none') return;
-    let cur = 1;
-    if (innerWidth < 900) {
-      const line = innerHeight * 0.72;
-      steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) cur = i + 1; });
-    } else {
-      let best = Infinity, mid = innerHeight / 2;
-      steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < best) { best = d; cur = i + 1; } });
-    }
-    set(cur);
+  const root = document.documentElement, mo = root.classList.contains('mo');
+  const nav = document.querySelector('.nav'), heroCta = document.getElementById('hero-cta');
+  const onScroll = () => {
+    if (!nav) return;
+    nav.classList.toggle('is-solid', scrollY > 8);
+    if (heroCta) nav.classList.toggle('show-cta', heroCta.getBoundingClientRect().bottom < 0);
   };
-  let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
-  addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); pick();
 
-  const cmps = [...document.querySelectorAll('.l-cmp')];
+  // The story: progress through the section drives one picture.
+  const story = document.querySelector('.s-story'), film = story && story.querySelector('.film');
+  const pic = film && film.querySelector('.pic');
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const drive = () => {
+    if (!mo || !film || getComputedStyle(film).display === 'none') return;
+    const r = story.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = cl(-r.top / span);
+    pic.style.setProperty('--ring', cl(p / 0.14).toFixed(3));
+    pic.style.setProperty('--rec', cl((p - 0.25) / 0.18).toFixed(3));
+    pic.style.setProperty('--pin', cl((p - 0.5) / 0.1).toFixed(3));
+    pic.style.setProperty('--cmp', cl((p - 0.75) / 0.1).toFixed(3));
+    const s = Math.min(4, Math.floor(p * 4) + 1);
+    if (film.dataset.s !== String(s)) film.dataset.s = s;
+  };
+  let raf = 0;
+  const tick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); drive(); }); };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); onScroll(); drive();
+
+  // Who it's for: a tap lights that person's tools.
+  const who = document.querySelector('.s-who');
+  if (who) {
+    const line = who.querySelector('.who-line'), lock = document.querySelector('.lock');
+    who.querySelectorAll('.who').forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true', k = b.dataset.who;
+      who.querySelectorAll('.who').forEach((x) => x.setAttribute('aria-pressed', x === b && on ? 'true' : 'false'));
+      if (on) who.dataset.who = k; else delete who.dataset.who;
+      who.querySelectorAll('.tools li').forEach((li) => li.classList.toggle('dim', on && !li.dataset.for.split(' ').includes(k)));
+      if (lock) lock.classList.toggle('lit', on && k === 'parent');
+      line.textContent = on ? b.dataset.line : '';
+    }));
+  }
+
+  // Sound, only on a tap.
+  const hosts = [...document.querySelectorAll('.pic')];
   const btns = [...document.querySelectorAll('[data-show]')];
   const status = document.querySelector('[data-cmp-status]');
-  const cmp = cmps[0];
+  const cmp = hosts[0];
   let ac = null, bus = null, playing = null, voices = [], endT = 0;
   const NOTE = { G3: 196, A3: 220, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, 'F#4': 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, 'F#5': 739.99, G5: 783.99 };
   // [note, beats] for bars 1 to 4; bass under each bar.
@@ -69,7 +86,7 @@
   };
   const stopSound = () => {
     voices.forEach((o) => { try { o.stop(); } catch (e) {} }); voices = []; clearTimeout(endT);
-    cmps.forEach((c) => { delete c.dataset.playing; }); btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    hosts.forEach((c) => { delete c.dataset.playing; }); btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
     if (status) status.textContent = '';
     playing = null;
   };
@@ -78,7 +95,7 @@
     if (ac.state === 'suspended') ac.resume();
     stopSound();
     const secs = perform(w); playing = w;
-    cmps.forEach((c) => { c.dataset.playing = w; c.style.setProperty('--sweep', secs.toFixed(2) + 's'); const t = c.querySelector(`[data-take="${w}"] .ph`); if (t) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; } });
+    hosts.forEach((c) => { c.dataset.playing = ''; void c.offsetWidth; c.dataset.playing = w; c.style.setProperty('--sweep', secs.toFixed(2) + 's'); });
     btns.forEach((x) => x.setAttribute('aria-pressed', x.dataset.show === w ? 'true' : 'false'));
     if (status) status.textContent = w === 'first' ? 'Playing last month’s recording, an illustration. Press Last month again to stop.' : 'Playing tonight’s recording, an illustration. Press Tonight again to stop.';
     endT = setTimeout(stopSound, secs * 1000 + 600);
@@ -86,7 +103,7 @@
   btns.forEach((b) => b.addEventListener('click', () => {
     const w = b.dataset.show;
     if (playing === w) { stopSound(); return; }
-    set(4); playTake(w);
+    playTake(w);
   }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stopSound(); });
 })();
