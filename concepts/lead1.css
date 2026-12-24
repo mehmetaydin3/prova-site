@@ -428,3 +428,11 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
 .sheet { padding: 3.4cqi 4.4cqi 2cqi; }
 .sh-head { margin-bottom: 1.8cqi; }
 @media (max-width: 899px) { .hero1 .big { font-size: clamp(30px, 9vw, 64px); } }
+.stage:is([data-state="student-1"], [data-state="parent-1"], [data-state="b-5"]) .sh-music { --zo: 82% 6%; transform: scale(1.09); }
+.stage:is([data-state="all-1"], [data-state="solo-2"], [data-state="b-2"]) .sh-music { --zo: 30% 80%; transform: scale(1.1); }
+.stage:is([data-state="audition-1"], [data-state="audition-2"]) .sh-music { --zo: 90% 4%; transform: scale(1.09); }
+.mk path { stroke-width: .34cqi; }
+.stage:is([data-state="student-1"], [data-state="parent-1"], [data-state="b-5"]) .sh-music { --zo: 80% 6%; transform: scale(1.05); }
+.stage:is([data-state="all-1"], [data-state="solo-2"], [data-state="b-2"]) .sh-music { --zo: 35% 85%; transform: scale(1.05); }
+.stage:is([data-state="audition-1"], [data-state="audition-2"]) .sh-music { --zo: 85% 4%; transform: scale(1.05); }
+.wvk { height: 6cqi; }
