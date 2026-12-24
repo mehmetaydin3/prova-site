@@ -10,7 +10,7 @@
   --pad: max(var(--side), calc((100% - 77.5rem) / 2));
   --quiet: #A9A3C9;
   --text-2: #D9D5E8; --text-3: #B9B3CF;
-  --zoom: 213%; --shift: -69.2%; --my: 58%;
+  --zoom: 213%; --shift: -69.2%; --z: 2.13; --my: 58%;
   --wh: 24svh;
   font-size: 1.1875rem;
 }
@@ -71,7 +71,7 @@
 .stage { inset: 0; opacity: calc(1 - var(--app)); transform: scale(calc(1 - .45 * var(--app))); transform-origin: 50% var(--my); }
 .mus { left: 0; right: 0; top: var(--my); transform: translateY(-50%) scale(calc(.6 + .4 * var(--in))); opacity: var(--in); color: #EDEBF5; overflow: hidden; }
 .mus .definition-scale { opacity: calc((1 - .82 * var(--rec)) * (1 - var(--cmp))); }
-.mus .ring { fill: none; stroke: #E5484D !important; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--ring)); opacity: calc(min(1, var(--ring) * 14) * (1 - var(--cmp))); }
+.mus .ring { fill: none; stroke: #E5484D !important; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--ring)); opacity: calc(min(1, var(--ring) * 14) * (1 - min(1, var(--cmp) * 25))); }
 .take { left: 0; right: 0; top: var(--my); height: var(--wh); transform: translateY(-50%); color: var(--tone); clip-path: inset(0 calc((1 - var(--rec)) * 100%) 0 0); opacity: calc(1 - var(--cmp)); }
 .bars { display: block; width: 100%; height: 100%; }
 .bars rect { fill: currentColor; }
@@ -89,7 +89,7 @@
 [data-playing="first"] .then { color: #C9C4DE; }
 @keyframes lit { to { clip-path: inset(0 0 0 0); } }
 /* the ring stays on the hard bar across both recordings */
-.ring2 { left: calc(var(--shift) + var(--zoom) * .5594); top: 39%; height: calc(29% + 13svh + 1.5rem); width: calc(var(--zoom) * .142); transform: translateX(-50%) rotate(-2deg); border: 3.4px solid #E5484D; border-radius: 50%; opacity: var(--cmp); box-sizing: border-box; pointer-events: none; }
+.ring2 { --rh0: calc(var(--z) * 13.75vw); left: calc(var(--shift) + var(--zoom) * .5594); top: calc(var(--my) + (55% + 6.5svh - var(--my)) * var(--cmp)); height: calc(var(--rh0) + (26% + 13svh + 3rem - var(--rh0)) * var(--cmp)); width: calc(var(--z) * 13.54vw); transform: translate(-50%, -50%) rotate(-2deg); border: 3.4px solid #E5484D; border-radius: 50%; opacity: min(1, calc(var(--cmp) * 25)); box-sizing: border-box; pointer-events: none; }
 
 /* the ending: the same music and recording, inside Prova */
 .app { inset: 0; opacity: var(--app); pointer-events: none; }
@@ -207,13 +207,13 @@ details[open] > summary .plus::after { transform: rotate(0); }
 
 /* ---------- Narrow: bigger music, same story ---------- */
 @media (max-width: 899px) {
-  .story-page { --zoom: 300%; --shift: -117.8%; --wh: 19svh; }
+  .story-page { --zoom: 300%; --shift: -117.8%; --z: 3; --wh: 19svh; }
   .ipad { --h: min(46svh, 64vw); } .iphone { --h: calc(min(46svh, 64vw) * .9); }
   .devs { top: 54%; }
   .cmt { max-width: calc(50% - 1rem); }
 }
 @media (max-width: 560px) {
-  .story-page { --zoom: 340%; --shift: -140.2%; --wh: 17svh; font-size: 1.125rem; }
+  .story-page { --zoom: 340%; --shift: -140.2%; --z: 3.4; --wh: 17svh; font-size: 1.125rem; }
   .ipad { --h: 62vw; } .iphone { --h: 72vw; margin-left: -16vw; margin-bottom: -16vw; }
   .devs { top: 50%; left: 46%; }
   .s-hero { padding-top: 6.5rem; }
