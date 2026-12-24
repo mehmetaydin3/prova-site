@@ -328,3 +328,39 @@ html:not(.mo) .compare.sounding[data-playing="tonight"] .take[data-take="tonight
 @media (max-width: 899px) { .riser .family { width: 88vw; margin-bottom: 8vw; } .riser .family .iphone { right: -3%; } }
 .film-on .riser { translate: -50% calc((1 - var(--hp, 0)) * 82% - 8%); z-index: 4; }
 .hero .notes, .hero .staff { z-index: 1; }
+
+/* ---------- Round 16 ---------- */
+/* Gradient headlines: give descenders room inside the gradient's box and the reveal mask. */
+.ln > .glow, .big .glow, .mid .glow { padding-bottom: .24em; margin-bottom: -.24em; }
+.mo .mask .ln { padding-bottom: .26em; margin-bottom: -.26em; }
+/* Who it's for: five groups. Desktop: 3 then 2, roomy. Phones: each group folds to its line, tap to open. */
+.more-note { margin-top: 10px; color: var(--text-3); font-size: 16px; max-width: 40rem; }
+.groups.five { grid-template-columns: repeat(6, 1fr); }
+.groups.five .group { grid-column: span 2; }
+.groups.five .group:nth-child(4) { grid-column: 1 / span 3; }
+.groups.five .group:nth-child(5) { grid-column: 4 / span 3; }
+.groups.five .group:nth-child(4) .gains, .groups.five .group:nth-child(5) .gains { columns: 2; column-gap: 28px; }
+.groups.five .group:nth-child(4) .gains li, .groups.five .group:nth-child(5) .gains li { break-inside: avoid; }
+.group:nth-child(4) { --tone: var(--c5, #6E86FF); } .group:nth-child(5) { --tone: #35AEA0; }
+.g-toggle { display: none; }
+@media (max-width: 1099px) and (min-width: 700px) {
+  .groups.five { grid-template-columns: 1fr 1fr; }
+  .groups.five .group, .groups.five .group:nth-child(4), .groups.five .group:nth-child(5) { grid-column: auto; }
+  .groups.five .group:nth-child(5) { grid-column: 1 / -1; }
+  .groups.five .group .gains { columns: 1; }
+  .groups.five .group:nth-child(5) .gains { columns: 2; }
+}
+@media (max-width: 699px) {
+  .groups.five { grid-template-columns: 1fr; gap: 10px; }
+  .groups.five .group, .groups.five .group:nth-child(4), .groups.five .group:nth-child(5) { grid-column: auto; padding: 20px 20px 8px; }
+  .groups.five .gains { columns: 1 !important; }
+  .js .g-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+  .js .g-plain { display: none; }
+  .g-chev { flex: none; width: 12px; height: 12px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: rotate(45deg) translateY(-3px); transition: transform .3s var(--ease); }
+  .g-toggle[aria-expanded="false"] .g-chev { transform: rotate(-45deg); }
+  .group-value { margin: 6px 0 0; }
+  .g-toggle:focus-visible { outline: 2px solid var(--tone); outline-offset: 4px; border-radius: 6px; }
+  .group.closed .g-body { display: none; }
+}
+/* Phones: chapters take only the room they need, so there's no empty stretch after Further. */
+@media (max-width: 899px) { .poster { min-height: 0; } .poster:last-child { padding-bottom: 48px; } }

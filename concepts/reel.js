@@ -221,3 +221,14 @@
   document.fonts && document.fonts.ready.then(fitWords);
   decide();
 })();
+
+// Who it's for: on phones each group folds to its line; the first stays open.
+(() => {
+  const gs = [...document.querySelectorAll('[data-groups] .group')];
+  if (!gs.length) return;
+  const small = matchMedia('(max-width: 699px)');
+  const set = (g, open) => { g.classList.toggle('closed', !open); const b = g.querySelector('.g-toggle'); if (b) b.setAttribute('aria-expanded', String(open)); };
+  const apply = () => gs.forEach((g, i) => set(g, !small.matches || i === 0));
+  gs.forEach((g) => { const b = g.querySelector('.g-toggle'); if (b) b.addEventListener('click', () => set(g, g.classList.contains('closed'))); });
+  apply(); small.addEventListener('change', apply);
+})();
