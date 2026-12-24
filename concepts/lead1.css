@@ -564,3 +564,4 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .ver-b .bx-hw { font-size: 12px; } .ver-b .bx-sent { font-size: 11px; } .ver-b .bx-list b { font-size: 11px; } .ver-b .bx-list span { font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .ver-b .bx-play { display: none; } }
+.ver-b .stage.lifted .sheet { filter: none; transform: none; } .ver-b .stage.lifted .tbar { opacity: 1; }
