@@ -111,7 +111,7 @@
 .a-sc { margin: 0 -1cqi; } .a-sc .engraved { color: #1C1B22; }
 .a-wu { margin: 2cqi 0 0; font-size: 1.3cqi; color: #6B6880; font-weight: 600; } .a-scale { width: 62%; }
 .a-sc .a-ring { fill: none; stroke: #E5484D !important; stroke-width: 3; }
-.a-list { display: grid; gap: .9cqi; } .a-ck { display: flex; align-items: center; gap: .9cqi; font-size: 1.35cqi; }
+.a-card.a-list { display: grid; gap: .9cqi; } .a-ck { display: flex; align-items: center; gap: .9cqi; font-size: 1.35cqi; }
 .a-ck i { width: 1.6cqi; height: 1.6cqi; border-radius: 50%; box-shadow: inset 0 0 0 .18cqi #A9A3C9; flex: none; } .a-ck.done { color: #A9A3C9; text-decoration: line-through; } .a-ck.done i { background: #8FA0FF; box-shadow: none; }
 .a-side { display: grid; align-content: start; gap: 1.2cqi; }
 .a-card { display: flex; gap: 1cqi; align-items: flex-start; padding: 1.4cqi; border-radius: 1.2cqi; background: #1E1C27; box-shadow: inset 0 0 0 1px rgba(244,242,250,.08); font-size: 1.55cqi; line-height: 1.3; }
@@ -136,7 +136,7 @@
 .p-mark b { color: #FDBA6B; } .p-mark small { display: block; font-size: 4cqi; color: #A9A3C9; }
 .p-two { display: grid; grid-template-rows: auto auto auto auto; align-content: start; gap: 2cqi; padding: 4cqi 5cqi; border-radius: 5cqi; background: #1E1C27; color: #8A86A3; }
 .p-two .bars { height: 12cqi !important; } .p-two .bars.st { color: #FDBA6B; }
-.p-lab { font-size: 4cqi; color: #A9A3C9; } .p-lab.now { color: #FDBA6B; }
+.p-lab { font-size: 4cqi; color: #A9A3C9; } .p-lab.p-now { color: #FDBA6B; }
 
 /* play buttons are the wave labels */
 .pls { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
