@@ -16,7 +16,7 @@
 .lightsec { background: var(--paper); color: var(--ink); }
 
 /* nav: reads on light and on dark */
-.story-page .nav.calm-nav { padding: .75rem var(--pad); transition: background .3s ease, color .3s ease; }
+.story-page .nav.calm-nav { padding: .75rem var(--pad); transition: none; }
 .story-page .nav .wordmark { color: inherit; }
 .story-page .nav.on-light { color: var(--ink); }
 .story-page .nav.on-light.is-solid { background: rgba(245,243,238,.86); box-shadow: 0 1px 0 rgba(21,20,27,.08); }
@@ -75,8 +75,8 @@
 .mo .stills { display: none; }
 .sn { --a: 0; --o: 0; --l: 0; position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; padding: calc(4.5rem + 5svh) var(--pad) 9svh; box-sizing: border-box; opacity: calc(var(--a) * (1 - var(--o))); pointer-events: none; }
 .sn .cap { transform: translateY(calc((1 - var(--a)) * 1.2rem - var(--o) * 1.5rem)); }
-.sn .snip { align-self: center; justify-self: center; max-height: 100%; transform-origin: 53% 0; transform: perspective(1400px) translateY(calc((1 - var(--a)) * 10svh - var(--o) * 6svh)) scale(calc(.9 + .1 * var(--a))) rotateX(calc((1 - var(--a)) * 12deg)); box-shadow: 0 30px 90px -20px rgba(0,0,0,.7), 0 0 120px -30px var(--tone), 0 0 0 1px rgba(244,242,250,.08); }
-.sn .snip.tall { height: 100%; width: auto; aspect-ratio: 1133 / 957; max-width: 100%; }
+.sn .snip { min-height: 0; align-self: center; justify-self: center; max-height: 100%; transform-origin: 53% 0; transform: perspective(1400px) translateY(calc((1 - var(--a)) * 10svh - var(--o) * 6svh)) scale(calc(.9 + .1 * var(--a))) rotateX(calc((1 - var(--a)) * 12deg)); box-shadow: 0 30px 90px -20px rgba(0,0,0,.7), 0 0 120px -30px var(--tone), 0 0 0 1px rgba(244,242,250,.08); }
+.sn .snip.tall { height: 100%; width: auto; aspect-ratio: 1057 / 957; max-width: 100%; }
 .sn .snip.tall img { height: 100%; object-fit: cover; object-position: top; }
 .sn .snip .l { display: none; }
 .sn .snip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(calc(-120% + 240% * var(--l))); mix-blend-mode: soft-light; pointer-events: none; }
