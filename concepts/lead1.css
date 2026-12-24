@@ -578,3 +578,8 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .st-label { position: static !important; margin: 8px 0 0 !important; font-size: 10px; text-align: center; }
   .hero1 { padding-top: 34px !important; }
 }
+@media (max-width: 899px) {
+  .journey > *, .j-copy > * { grid-column: 1 !important; }
+  .ver-b .bring { grid-row: 3; } .ver-b .stories { grid-row: 4; }
+  .ver-b .step { min-height: 40svh; }
+}
