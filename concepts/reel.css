@@ -161,3 +161,5 @@
 .shot .hole, .shot .readout { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) { .word span { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; } }
+.mark { white-space: nowrap; }
+.film-on .poster { overflow: clip; }
