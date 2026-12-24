@@ -12,9 +12,14 @@
   if (wrap) wrap.dataset.s = '1';
   const pick = () => {
     if (!mo || !stage || getComputedStyle(wrap).display === 'none') return;
-    const line = innerHeight * (innerWidth < 900 ? 0.78 : 0.55);
     let cur = 1;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) cur = i + 1; });
+    if (innerWidth < 900) {
+      const line = innerHeight * 0.8;
+      steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) cur = i + 1; });
+    } else {
+      let best = Infinity, mid = innerHeight / 2;
+      steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < best) { best = d; cur = i + 1; } });
+    }
     set(cur);
   };
   let raf = 0; const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };

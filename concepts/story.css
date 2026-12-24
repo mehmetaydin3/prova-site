@@ -78,17 +78,17 @@
 .stage .glow { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(45% 45% at 50% 55%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 70%); }
 .stage > [class^="l-"] { position: absolute; left: 6%; right: 6%; transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
 /* paper */
-.l-paper { top: 7%; height: 42%; display: flex; align-items: center; overflow: hidden; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
+.l-paper { top: 10%; height: 42%; display: flex; align-items: center; overflow: hidden; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
 .l-paper .score { width: 230%; margin-left: -80%; flex: none; }
 .engraved { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
 .engraved .definition-scale, .engraved g, .engraved .note { color: inherit; }
 .engraved .note { min-height: 0; margin: 0; font-size: inherit; display: inline; }
 .engraved .mark { fill: none; stroke: #E5484D !important; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
-.stage[data-s="1"] .l-paper { transform: translateY(42%) scale(1.14); }
+.stage[data-s="1"] .l-paper { transform: translateY(36%) scale(1.14); }
 .stage[data-s="3"] .l-paper { opacity: .4; }
 .stage[data-s="4"] .l-paper { opacity: 0; transform: translateY(-30%) scale(.94); }
 /* take */
-.l-take { top: 56%; height: 36%; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 5%; align-items: start; color: var(--tone); }
+.l-take { top: 61%; height: 34%; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 5%; align-items: start; color: var(--tone); }
 .rec { width: clamp(44px, 5vw, 72px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 3px #F4F2FA; margin-top: 4px; transition: opacity .4s ease; }
 .rec i { width: 60%; aspect-ratio: 1; border-radius: 50%; background: #E5484D; }
 .mo .stage[data-s="2"] .rec i { animation: pulse 2.2s ease-in-out infinite; }
@@ -106,6 +106,7 @@
 .stage[data-s="3"] .pin, .stage[data-s="3"] .cmt { opacity: 1; transform: none; }
 .stage[data-s="3"] .rec { opacity: .35; }
 .stage[data-s="3"] .l-take { top: 50%; }
+.stage[data-s="3"] .l-paper { transform: translateY(-8%) scale(.96); }
 .stage[data-s="4"] .l-take { opacity: 0; transform: translateY(-12%); }
 .mo .stage[data-s="2"] .take rect { animation: grow .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 8ms); }
 @keyframes grow { from { transform: scaleY(.15); } }
