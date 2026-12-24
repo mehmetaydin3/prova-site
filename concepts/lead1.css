@@ -151,8 +151,9 @@
 @keyframes fan { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(260% + var(--fy, 0%)), var(--fx, 0)) rotate(8deg) scale(.4); } }
 .fan i:nth-child(1) { --fx: -40%; } .fan i:nth-child(2) { --fx: 30%; } .fan i:nth-child(3) { --fx: 100%; }
 /* Parent: the same page on their teen's own phone, calm and private */
-.stage[data-state^="parent"] .st-dev { width: min(46%, calc((100svh - 160px) * 9 / 19)); aspect-ratio: 9 / 19; border-radius: 13cqi; padding: 4cqi 3.4cqi; }
-.stage[data-state^="parent"] .st-bar { height: 12cqi; padding: 4cqi 3cqi 0; font-size: 4.4cqi; }
+.stage[data-state^="parent"] .st-dev { width: min(46%, calc((100svh - 160px) * 9 / 19)); aspect-ratio: 9 / 19; border-radius: 44px; padding: 14px 12px; }
+.stage[data-state^="parent"] .st-dev::before { content: ""; position: absolute; left: 50%; top: 12px; width: 28%; height: 20px; translate: -50% 0; border-radius: 99px; background: #000; }
+.stage[data-state^="parent"] .st-bar { height: 12cqi; padding: 6cqi 3cqi 0; font-size: 4.4cqi; }
 .stage[data-state^="parent"] .st-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 3cqi; height: calc(100% - 12cqi); }
 .stage[data-state^="parent"] .sheet { padding: 5cqi; border-radius: 3cqi; max-height: 34cqi * 3; }
 .stage[data-state^="parent"] .sh-head b { font-size: 6cqi; } .stage[data-state^="parent"] .sh-head span { font-size: 3.6cqi; }
