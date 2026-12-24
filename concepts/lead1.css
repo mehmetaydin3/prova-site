@@ -593,3 +593,9 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .stage[data-state] .cd.on.lift :is(b, em, span, small, p, li, strong, output) { font-size: inherit; }
   .stage[data-state] .cd.on.lift .cd-k { font-size: 9.5px; }
 }
+/* Phones: the illustration label sits in its own strip under the device, never over the first line */
+@media (max-width: 899px) {
+  .j-stage { padding-bottom: 30px !important; }
+  .j-stage .st-label { position: absolute !important; left: 0; right: 0; bottom: 8px; margin: 0 !important; }
+  .hero1 { padding-top: 22px !important; }
+}
