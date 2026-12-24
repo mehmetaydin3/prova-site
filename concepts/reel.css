@@ -319,3 +319,10 @@ html:not(.mo) .compare.sounding[data-playing="tonight"] .take[data-take="tonight
 /* Phones: the concept switcher sits under the menu and scrolls away, so it never covers a caption. */
 .switch { position: absolute; }
 @media (max-width: 899px) { .switch { top: 70px; bottom: auto; } }
+/* Opening: the family of devices, so the first screen shows the app on iPad and iPhone together. */
+.hero .kicker { color: var(--text-2); font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.riser .family { position: relative; width: min(84vw, 860px); }
+.riser .family .ipad-l { --w: 100%; --tone: #6377FB; }
+.riser .family .iphone, .film-on .riser .family .iphone { --w: 25%; position: absolute; right: -5%; bottom: -6%; transform: none; }
+.film-on .riser .family { width: min(84vw, calc(var(--rh, 600px) * 1.18), 900px); }
+@media (max-width: 899px) { .riser .family { width: 88vw; margin-bottom: 8vw; } .riser .family .iphone { right: -3%; } }
