@@ -163,3 +163,31 @@
 @media (prefers-reduced-motion: reduce) { .word span { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; } }
 .mark { white-space: nowrap; }
 .film-on .poster { overflow: clip; }
+
+/* ---------- The change inside the screen ---------- */
+/* Pieces arrive into soft, empty slots: the score lands on the stand, students' items come into the inbox. */
+.slot { position: absolute; z-index: 1; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  border-radius: 2.2cqi; pointer-events: none; background: rgba(24,23,27,.82);
+  -webkit-backdrop-filter: blur(1.4cqi) saturate(.5); backdrop-filter: blur(1.4cqi) saturate(.5);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.drop { position: absolute; z-index: 1; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  overflow: hidden; border-radius: 2.2cqi; pointer-events: none; }
+.drop img { position: absolute; max-width: none; width: calc(10000% / var(--w)); left: calc(-100% * var(--x) / var(--w)); top: calc(-100% * var(--y) / var(--h)); height: auto; }
+.mo .drop { opacity: 0; transform: translateY(14%) scale(.97); transition: opacity .6s var(--ease), transform 1s var(--spring); transition-delay: 0s; }
+.mo .poster.on .drop { opacity: 1; transform: none; transition-delay: calc(.85s + var(--di) * .32s); }
+.mo .slot { opacity: 1; }
+/* A step ticks off. */
+.tick { position: absolute; z-index: 2; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: rgb(46,42,39); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.tick svg { width: 78%; height: 78%; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.poster.on .tick { background: rgb(53,174,160); box-shadow: 0 0 0 0 rgba(53,174,160,.6); animation: tick-pop .7s var(--spring) 1.5s both; }
+.poster.on .tick svg { stroke-dashoffset: 0; transition: stroke-dashoffset .45s var(--ease) 1.75s; }
+.tick { transition: background .3s var(--ease) 1.5s; }
+@keyframes tick-pop { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(53,174,160,.6); } 45% { transform: scale(1.35); } 100% { transform: scale(1); box-shadow: 0 0 0 1.6cqi rgba(53,174,160,0); } }
+/* Heard: the take's sound wave draws itself as the recording bar lifts out. */
+.mo .poster[data-key="record"].on .lift img { animation: draw-wave 2.2s cubic-bezier(.3,.7,.2,1) 2.1s both; }
+@keyframes draw-wave { from { clip-path: inset(0 0 0 34%); -webkit-mask: linear-gradient(90deg, #000 34%, transparent 34%); mask: linear-gradient(90deg, #000 34%, transparent 34%); }
+  to { clip-path: inset(0); -webkit-mask: none; mask: none; } }
+.shot .slot, .shot .drop, .shot .tick { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .drop, .tick, .tick svg { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; } }
+.poster .spot { z-index: 2; } .poster .hole { z-index: 2; } .poster .tick { z-index: 3; }
