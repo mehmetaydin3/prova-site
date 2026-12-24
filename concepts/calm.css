@@ -184,7 +184,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 /* ---------- Narrow ---------- */
 @media (max-width: 899px) {
   .art-mark .score { width: 260%; margin-left: -94%; }
-  .person .more { padding-left: 24px; }
+  .person .more, .person.wide .more { padding-left: 24px; }
   .grp ul { padding-left: 24px; }
 }
 /* ---------- Phone ---------- */
