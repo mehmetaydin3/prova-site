@@ -156,3 +156,8 @@ details[open] > summary .plus::after { transform: rotate(0); }
 }
 @media (prefers-reduced-motion: reduce) { .story-page *, .story-page *::before { transition: none !important; animation: none !important; } }
 html:not(.mo) .story-page * { animation: none !important; }
+/* phone: the player bleeds off both edges, centred on the 0:42 mark, so it reads large */
+@media (max-width: 700px) {
+  .hero-snip { margin: 0 calc(-1 * var(--pad)); width: auto; overflow: hidden; padding: 1rem 0 2.5rem; }
+  .hero-snip .hs { width: 175%; margin-left: -42%; border-radius: 0; box-shadow: 0 24px 50px -26px rgba(30,24,60,.35); }
+}
