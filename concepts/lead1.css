@@ -436,3 +436,9 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
 .stage:is([data-state="all-1"], [data-state="solo-2"], [data-state="b-2"]) .sh-music { --zo: 35% 85%; transform: scale(1.05); }
 .stage:is([data-state="audition-1"], [data-state="audition-2"]) .sh-music { --zo: 85% 4%; transform: scale(1.05); }
 .wvk { height: 6cqi; }
+.st-body { grid-template-columns: 70% minmax(0, 1fr); }
+.wk li { grid-template-columns: 4.6cqi auto minmax(0, 1fr); gap: .8cqi; }
+.wk .d { gap: .35cqi; } .wk .d i { width: 1.1cqi; height: 1.1cqi; }
+.wk em { justify-self: end; white-space: nowrap; font-size: 1.15cqi; }
+.stage[data-state^="parent"] .mus-minuet .engraved { clip-path: inset(0 0 51% 0); margin-bottom: -24.5%; }
+.stage[data-state^="parent"] .chev { width: 2cqi; height: 2cqi; border-width: 0 .5cqi .5cqi 0; translate: 0 -.8cqi; }
