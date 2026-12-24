@@ -22,7 +22,7 @@
     pic.style.setProperty('--rec', cl((p - 0.2) / 0.14).toFixed(3));
     pic.style.setProperty('--pin', cl((p - 0.4) / 0.08).toFixed(3));
     pic.style.setProperty('--cmp', cl((p - 0.6) / 0.1).toFixed(3));
-    pic.style.setProperty('--app', cl((p - 0.8) / 0.1).toFixed(3));
+    film.style.setProperty('--app', cl((p - 0.8) / 0.12).toFixed(3));
     const s = Math.min(5, Math.floor(p * 5) + 1);
     if (film.dataset.s !== String(s)) film.dataset.s = s;
   };
