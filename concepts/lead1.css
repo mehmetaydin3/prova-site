@@ -456,3 +456,4 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .j-stage { height: auto; top: 56px; }
   .stage[data-state] .scr { grid-template-rows: 26px minmax(0, 1fr); }
 }
+@media (max-width: 899px) { .j-stage { box-shadow: 0 10px 12px -10px var(--night); } .hero1 { padding-top: 26px; } }
