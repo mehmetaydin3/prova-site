@@ -60,8 +60,8 @@
   .mo .s-story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 72px; }
   .mo .stage-wrap { display: block; grid-column: 2; grid-row: 1; position: sticky; top: max(96px, calc(50svh - 30vw)); align-self: start; }
   .mo .steps { grid-column: 1; grid-row: 1; gap: 0; }
-  .mo .step { display: block; min-height: 92svh; }
-  .mo .step .st-copy { min-height: 92svh; align-content: center; }
+  .mo .step { display: block; min-height: 78svh; }
+  .mo .step .st-copy { min-height: 78svh; align-content: center; }
   .mo .st-static { display: none; }
 }
 @media (max-width: 899px) {
@@ -84,7 +84,7 @@
 .engraved .definition-scale, .engraved g, .engraved .note { color: inherit; }
 .engraved .note { min-height: 0; margin: 0; font-size: inherit; display: inline; }
 .engraved .mark { fill: none; stroke: #E5484D !important; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
-.stage[data-s="1"] .l-paper { transform: translateY(36%) scale(1.14); }
+.stage[data-s="1"] .l-paper { transform: translateY(36%) scale(1.04); }
 .stage[data-s="3"] .l-paper { opacity: .4; }
 .stage[data-s="4"] .l-paper { opacity: 0; transform: translateY(-30%) scale(.94); }
 /* take */
@@ -135,7 +135,7 @@
 /* ---------- Five people as five pictures ---------- */
 .s-who { padding-top: var(--gap); }
 .whos { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.who { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 28px 16px; border-radius: 28px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+.who { display: grid; justify-items: center; align-content: start; text-align: center; gap: 8px; padding: 28px 16px; border-radius: 28px; background: var(--night-2); box-shadow: inset 0 0 0 1px var(--hairline); }
 .who .pic { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; margin-bottom: 8px; color: var(--tone); background: radial-gradient(70% 70% at 50% 30%, color-mix(in srgb, var(--tone) 32%, transparent), color-mix(in srgb, var(--tone) 10%, transparent)); }
 .who .ic.big { width: 44px; height: 44px; }
 .who b { font-size: var(--t-3); font-weight: 700; letter-spacing: -.01em; }
