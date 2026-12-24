@@ -40,6 +40,7 @@
     cur = i;
     const k = posters[i].dataset.key;
     if (k === 'answered') autoScrub(); else stopScrub();
+    if (k === 'further') autoCompare();
     if (k === 'tempo') startBeat(); else stopBeat();
   };
 
@@ -68,7 +69,7 @@
   };
 
   // Phones and reduced motion: each chapter plays its arrival as it comes into view.
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!film && e.isIntersecting) { const j = posters.indexOf(e.target); e.target.classList.add('on'); if (posters[j].dataset.key === 'tempo') startBeat(); if (posters[j].dataset.key === 'answered') autoScrub(); } }), { threshold: .45 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!film && e.isIntersecting) { const j = posters.indexOf(e.target); e.target.classList.add('on'); if (posters[j].dataset.key === 'tempo') startBeat(); if (posters[j].dataset.key === 'answered') autoScrub(); if (posters[j].dataset.key === 'further') autoCompare(); } }), { threshold: .45 });
   posters.forEach((p) => io.observe(p));
 
   // Ribbon: rises under the pointer; marks jump to a chapter.
@@ -110,12 +111,13 @@
   // Scrub the take: the playhead follows the slider, and the comment at 0:42 lifts out.
   const ans = reel.querySelector('[data-key="answered"]');
   const range = ans && ans.querySelector('[data-scrub]'), sout = ans && ans.querySelector('[data-scrub-out]');
+  const dur = range ? +range.max : 60, wave = range ? +(range.dataset.wave || range.max) : 60;
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
   const setT = (v) => {
-    range.value = v; const label = `${fmt(v)} of 1:20`;
+    range.value = v; const label = `${fmt(v)} of ${fmt(dur)}`;
     sout.textContent = label; range.setAttribute('aria-valuetext', label);
     ans.querySelectorAll('[data-rt]').forEach((el) => { el.textContent = fmt(v); });
-    ans.style.setProperty('--ph', (v / 80).toFixed(4));
+    ans.style.setProperty('--ph', (v / wave).toFixed(4));
     ans.classList.toggle('hit042', Math.abs(v - 42) <= 2);
     ans.style.setProperty('--u', clamp(v / 42).toFixed(3));
   };
@@ -129,6 +131,19 @@
     raf = requestAnimationFrame(go);
   };
   if (range) range.addEventListener('input', () => { touched = true; stopScrub(); ans.classList.add('touched'); setT(+range.value); });
+
+  // Further: the first recording, then tonight's. Tap to compare them yourself.
+  const cmp = reel.querySelector('[data-key="further"] .compare');
+  let cmpT = 0, cmpTouched = false;
+  const showTake = (w) => { if (!cmp) return; cmp.dataset.cur = w;
+    cmp.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === w))); };
+  function autoCompare() {
+    if (!cmp || cmpTouched) return;
+    clearTimeout(cmpT);
+    if (!mo) { showTake('tonight'); return; }
+    showTake('first'); cmpT = setTimeout(() => { if (!cmpTouched) showTake('tonight'); }, 3400);
+  }
+  if (cmp) cmp.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => { cmpTouched = true; clearTimeout(cmpT); showTake(b.dataset.show); }));
 
   // Devices lean toward the pointer.
   if (mo && matchMedia('(pointer: fine)').matches) {
