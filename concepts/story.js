@@ -20,9 +20,8 @@
     const p = cl(-r.top / span), n = scenes.length;
     scenes.forEach((el, i) => {
       const t = p * n - i;                       // 0..1 while this scene is current
-      const a = i === 0 ? cl(1 + (innerHeight - Math.max(0, r.top)) / innerHeight * 0) : cl(t / .28);
-      const appear = i === 0 ? cl((innerHeight - r.top) / innerHeight * 1.2) : a;
-      const leave = i === n - 1 ? 0 : cl((t - .82) / .18);
+            const appear = i === 0 ? cl((innerHeight - r.top) / innerHeight * 1.2) : cl(t / .25);
+      const leave = i === n - 1 ? 0 : cl((t - .9) / .1);
       el.style.setProperty('--a', appear.toFixed(3));
       el.style.setProperty('--o', leave.toFixed(3));
       el.style.setProperty('--l', cl((t - (i === 0 ? -.1 : .2)) / .45).toFixed(3));

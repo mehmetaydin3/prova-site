@@ -72,16 +72,16 @@
 .still .cap { justify-self: start; }
 .cap { margin: 0; font-size: var(--t-2); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; color: var(--text); }
 .grad { background: linear-gradient(95deg, #8FA0FF 0%, #C9A6F5 45%, #FDBA6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em; }
-.w-mid { width: min(100%, 60rem); }
+.w-mid { width: min(100%, 58rem); }
 .w-mid.tall { width: min(100%, 40rem); }
 .mo .s-story { height: 380svh; }
 .mo .film { display: block; position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mo .stills { display: none; }
-.sn { --a: 0; --o: 0; --l: 0; position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; padding: calc(4.5rem + 5svh) var(--pad) 9svh; box-sizing: border-box; opacity: calc(var(--a) * (1 - var(--o))); pointer-events: none; }
+.sn { --a: 0; --o: 0; --l: 0; position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; padding: calc(4.5rem + 5svh) var(--pad) 9svh; box-sizing: border-box; opacity: calc(min(1, var(--a) * 2.5) * (1 - var(--o))); pointer-events: none; }
 .sn .cap { position: relative; z-index: 2; transform: translateY(calc((1 - var(--a)) * 1.2rem)); }
 .sn { row-gap: clamp(1.5rem, 4svh, 3rem); }
 .sn .snip { min-height: 0; align-self: center; justify-self: center; max-height: 100%; transform-origin: 53% 0; transform: perspective(1400px) translateY(calc((1 - var(--a)) * 10svh)) scale(calc((.9 + .1 * var(--a)) * (1 - .04 * var(--o)))) rotateX(calc((1 - var(--a)) * 12deg)); box-shadow: 0 30px 90px -20px rgba(0,0,0,.7), 0 0 120px -30px var(--tone), 0 0 0 1px rgba(244,242,250,.08); }
-.sn .snip.tall { height: 100%; width: auto; aspect-ratio: 1057 / 957; max-width: 100%; }
+.sn .snip.tall { height: 100%; width: auto; aspect-ratio: 1029 / 1006; max-width: 100%; }
 .sn .snip.tall img { height: 100%; object-fit: cover; object-position: top; }
 .sn .snip .l { display: none; }
 .sn .snip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(calc(-120% + 240% * var(--l))); mix-blend-mode: soft-light; pointer-events: none; }
