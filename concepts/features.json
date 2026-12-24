@@ -1,6 +1,6 @@
 {
  "built_from": "integration 235ad167, Release switches",
- "source": "launch-drafts/homepage-versions-2026-12-24 (features.json, promises.json). Rows with newer_code_only drop out if 1.0 ships from older code: delete the row.",
+ "source": "launch-drafts/homepage-versions-2026-12-24 (features.json, promises.json). Rows marked newer_code_only drop out if 1.0 ships from older code: delete the row.",
  "who": {
   "o": "On your own",
   "a": "Preparing an audition",
@@ -9,16 +9,46 @@
   "p": "For parents"
  },
  "groups": [
-  "Your music",
-  "Know what to work on",
-  "Practice",
-  "Hear yourself",
-  "See your practice",
-  "With a teacher",
-  "Teaching: set the week",
-  "Teaching: know the week",
-  "On your devices",
-  "Private and safe"
+  {
+   "name": "Your music",
+   "summary": "Scan it, add it, write on it and read it while you play."
+  },
+  {
+   "name": "Notes, steps and goals",
+   "summary": "They stay with the piece, so you know what to work on."
+  },
+  {
+   "name": "Practice",
+   "summary": "A timer, a metronome and a tuner around your music."
+  },
+  {
+   "name": "Hear yourself",
+   "summary": "Record, slow it down and keep every take."
+  },
+  {
+   "name": "Practice time and goals",
+   "summary": "Your days, minutes and hours."
+  },
+  {
+   "name": "From your teacher",
+   "summary": "Lesson notes, marks and answers that stay with the piece."
+  },
+  {
+   "name": "Teaching: set the week",
+   "summary": "Send pieces, music and lesson notes to one student or all."
+  },
+  {
+   "name": "Teaching: know the week",
+   "summary": "See who practiced, hear what they shared and answer."
+  },
+  {
+   "name": "On your devices",
+   "summary": "iPhone, iPhone Duo and iPad, with your pieces on each one."
+  },
+  {
+   "name": "Private and safe",
+   "summary": "You choose what anyone hears."
+  }
  ],
  "features": [
   {
@@ -31,19 +61,23 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "scan",
    "group": "Your music",
    "name": "Scan your paper music",
-   "line": "Point the camera at a page and it becomes a clean score.",
+   "line": "Point the camera at the page, and it's on your screen.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "pdf",
@@ -55,7 +89,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "video",
@@ -67,7 +103,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "mark",
@@ -79,7 +117,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "read",
@@ -91,31 +131,37 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "note",
-   "group": "Know what to work on",
+   "group": "Notes, steps and goals",
    "name": "A note for next time",
    "line": "Write down where you stopped. Only you see it.",
    "who": [
     "o",
     "a"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "fix",
-   "group": "Know what to work on",
+   "group": "Notes, steps and goals",
    "name": "What you want to fix",
    "line": "Say it when you add the piece, and it's there every time you practice.",
    "who": [
     "o",
     "a"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "steps",
-   "group": "Know what to work on",
+   "group": "Notes, steps and goals",
    "name": "Steps to tick off",
    "line": "Break a piece into small parts and check them off.",
    "who": [
@@ -124,102 +170,121 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "They break a piece into small parts and check them off.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "next",
-   "group": "Know what to work on",
-   "name": "What to play next",
-   "line": "Today puts a piece first and says why, like the one you haven't played since Tuesday.",
+   "group": "Notes, steps and goals",
+   "name": "A suggestion for today",
+   "line": "Prova puts a piece first and says why, like the one you haven't played since Tuesday.",
    "who": [
     "o",
     "a",
     "s"
    ],
+   "in_5002": true,
+   "on_main_dec14": false,
    "newer_code_only": true
   },
   {
    "id": "minutes",
-   "group": "Know what to work on",
+   "group": "Notes, steps and goals",
    "name": "A goal for each piece",
    "line": "Choose the minutes you want it to get.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "screen",
    "group": "Practice",
-   "name": "Everything on one screen",
+   "name": "Music and tools on one screen",
    "line": "Your music, a timer, a metronome, a tuner and a recorder.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "timer",
    "group": "Practice",
-   "name": "A timer that's fair",
-   "line": "It asks if you're still there and saves your minutes if you're cut off.",
+   "name": "Practice timer",
+   "line": "Start, pause, finish. It asks if you're still there, and saves your minutes if you're cut off.",
    "who": [
     "o",
     "a",
     "s",
     "t"
    ],
+   "in_5002": true,
+   "on_main_dec14": false,
    "newer_code_only": true
   },
   {
    "id": "sitting",
    "group": "Practice",
-   "name": "Several pieces, one sitting",
-   "line": "Switch pieces as you go. Each one gets its own time.",
+   "name": "Time split by piece",
+   "line": "Switch pieces as you play, and each one gets its own minutes.",
    "who": [
     "o",
     "a",
     "s",
     "t"
    ],
+   "in_5002": true,
+   "on_main_dec14": false,
    "newer_code_only": true
   },
   {
    "id": "free",
    "group": "Practice",
-   "name": "Just play",
+   "name": "Free practice",
    "line": "Start with nothing chosen and say afterwards what you played.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "elsewhere",
    "group": "Practice",
-   "name": "Add practice from elsewhere",
-   "line": "Played on paper or at school? Log it afterwards.",
+   "name": "Log practice by hand",
+   "line": "Practiced away from Prova? Add the minutes afterwards.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "how",
    "group": "Practice",
-   "name": "How did it go?",
-   "line": "A quick word on how it felt, and a note if you want one.",
+   "name": "A note after practice",
+   "line": "Say how it went and how focused you were, or skip it.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "metronome",
@@ -231,7 +296,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "tuner",
@@ -243,19 +310,23 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "drone",
    "group": "Practice",
-   "name": "Drone on iPad",
-   "line": "A held note to tune against.",
+   "name": "Drone, on iPad",
+   "line": "A long held note to tune against.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "record",
@@ -267,7 +338,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "takes",
@@ -279,82 +352,97 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "slow",
    "group": "Hear yourself",
-   "name": "Slow it down",
+   "name": "Slower playback",
    "line": "Hear a take at three quarter or half speed.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "wave",
    "group": "Hear yourself",
-   "name": "See the sound",
-   "line": "Touch the wave to jump to any moment.",
+   "name": "Jump to any moment",
+   "line": "See the sound of a take, and touch it to play from there.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "star",
    "group": "Hear yourself",
-   "name": "Star your best",
+   "name": "Your best takes",
    "line": "Name a take, star it and find it again.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "send-out",
    "group": "Hear yourself",
-   "name": "Take it with you",
-   "line": "Send a take as an audio file to anyone you choose.",
+   "name": "Send a take to anyone",
+   "line": "Share it as an audio file by message, mail or AirDrop.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "chart",
-   "group": "See your practice",
-   "name": "Week, month and year",
-   "line": "Your minutes, days and takes in one simple chart.",
+   "group": "Practice time and goals",
+   "name": "Practice chart",
+   "line": "By week, month or year: your minutes, days and takes.",
    "who": [
     "o",
     "a",
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "Minutes, days and recordings by week, month or year. Look at it together on their device.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "where",
-   "group": "See your practice",
-   "name": "Where the time went",
-   "line": "Minutes on each piece, this week and in total.",
+   "group": "Practice time and goals",
+   "name": "Time on each piece",
+   "line": "Minutes this week and in total.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "goal",
-   "group": "See your practice",
+   "group": "Practice time and goals",
    "name": "A weekly goal",
    "line": "Pick your minutes for the week and watch it fill.",
    "who": [
@@ -362,11 +450,13 @@
     "a",
     "s"
    ],
+   "in_5002": true,
+   "on_main_dec14": false,
    "newer_code_only": true
   },
   {
    "id": "streak",
-   "group": "See your practice",
+   "group": "Practice time and goals",
    "name": "Days in a row",
    "line": "Your run of practice days, and your best one.",
    "who": [
@@ -374,112 +464,140 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "hours",
-   "group": "See your practice",
-   "name": "Hours that add up",
-   "line": "From your first hour to your thousandth.",
+   "group": "Practice time and goals",
+   "name": "Total hours",
+   "line": "Milestones from your first hour to your thousandth.",
    "who": [
     "o",
     "a",
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "join",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Join with a class code",
    "line": "Type the code and your teacher lets you in.",
    "who": [
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "week",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Your week from your teacher",
    "line": "Pieces arrive with notes, steps, minutes, a due date and the music.",
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "Pieces arrive from the teacher with notes, steps, minutes and a due date.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "lesson",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Lesson notes that stay",
    "line": "What your teacher said is on Today, with every past lesson a tap away.",
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "What the teacher said is on their screen, with every past lesson a tap away.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "share",
-   "group": "With a teacher",
-   "name": "Send the hard part",
-   "line": "Share one take with your teacher. You can take it back later.",
+   "group": "From your teacher",
+   "name": "Send a recording to your teacher",
+   "line": "Share one take at a time. You can take it back later.",
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "When they're stuck, they send a recording. They can take it back later.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "spots",
-   "group": "With a teacher",
-   "name": "Point to the spot",
-   "line": "Mark up to three moments you want them to hear.",
+   "group": "From your teacher",
+   "name": "Mark the spots to hear",
+   "line": "Point your teacher to up to three moments.",
    "who": [
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "comment",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Comments on the exact second",
    "line": "Tap a comment and hear the spot it's about.",
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "The teacher's answer sits on the spot it's about.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "layers",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Their marks on your music",
    "line": "See your teacher's marks as you play, apart from your own.",
    "who": [
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "ask",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "Ask while you practice",
    "line": "Send a question without leaving the music.",
    "who": [
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "teachers",
-   "group": "With a teacher",
+   "group": "From your teacher",
    "name": "More than one teacher",
    "line": "Connect with each of them.",
    "who": [
     "s"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "code",
    "group": "Teaching: set the week",
-   "name": "One code for your studio",
-   "line": "Share it once and approve each student yourself.",
+   "name": "One class code",
+   "line": "Give it to your students once and approve each student yourself.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "assign",
@@ -488,7 +606,9 @@
    "line": "Notes, steps, minutes, a due date, music and video, in one go.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "library",
@@ -497,16 +617,20 @@
    "line": "Keep the pieces you teach, with their music, and use them again.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "dictate",
    "group": "Teaching: set the week",
-   "name": "Say it instead of typing",
-   "line": "Dictate notes and comments.",
+   "name": "Dictate your notes",
+   "line": "Speak your notes and comments instead of typing.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "lesson-t",
@@ -515,61 +639,75 @@
    "line": "One note after the lesson, waiting on their Today screen.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "see",
    "group": "Teaching: know the week",
-   "name": "See each student's week",
-   "line": "Days, minutes and pieces fill in as they practice.",
+   "name": "Each student's week",
+   "line": "Days, minutes and pieces, filled in by their practice timer.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "needs",
    "group": "Teaching: know the week",
    "name": "Who needs you",
-   "line": "New requests, takes to hear and students who've gone quiet.",
+   "line": "Students to approve, recordings to hear, and anyone who's gone quiet.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "tohear",
    "group": "Teaching: know the week",
-   "name": "Every take in one list",
+   "name": "Recordings to hear, in one list",
    "line": "Work through what students shared, whenever it suits you.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "reply",
    "group": "Teaching: know the week",
-   "name": "Answer in a tap, or on the second",
+   "name": "Comment on the exact second",
    "line": "Pin a comment to the moment, or send a quick “Bravo!”",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "score-t",
    "group": "Teaching: know the week",
-   "name": "Mark their score",
-   "line": "On iPad, write on the music while the take plays.",
+   "name": "Write on their sheet music",
+   "line": "On iPad, mark the page while their recording plays.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "again",
    "group": "Teaching: know the week",
-   "name": "Turn a take into next week's work",
-   "line": "Your comments are already in the new assignment.",
+   "name": "Assign again from a take",
+   "line": "Start next week's piece with your comments already in it.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "nudge",
@@ -578,7 +716,9 @@
    "line": "One tap to cheer a student on.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "own-t",
@@ -587,7 +727,9 @@
    "line": "The same tools for your playing. Students never see it.",
    "who": [
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "devices",
@@ -599,7 +741,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "beside",
@@ -611,7 +755,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "sync",
@@ -623,19 +769,23 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "safe-offline",
    "group": "On your devices",
-   "name": "Nothing lost to bad signal",
+   "name": "Safe when the signal drops",
    "line": "Practice and takes wait on your device and go up when you're back online.",
    "who": [
     "o",
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "look",
@@ -647,7 +797,9 @@
     "a",
     "s",
     "t"
-   ]
+   ],
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "private",
@@ -660,22 +812,28 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "Nobody hears a recording until your teen shares it.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "sees",
    "group": "Private and safe",
-   "name": "You know what a teacher sees",
-   "line": "A connected teacher sees your pieces and practice time, and hears only what you share.",
+   "name": "What a teacher can see",
+   "line": "Your pieces, practice time and session notes. They hear only what you share.",
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "The teacher sees their pieces, practice time and session notes, and hears only what they share.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "strangers",
    "group": "Private and safe",
-   "name": "No strangers",
+   "name": "No contact with strangers",
    "line": "Students can't see or message each other, and there's no public feed.",
    "who": [
     "o",
@@ -683,7 +841,10 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "Students can't see or message each other, and there's no public feed. A teacher joins by class code.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "age",
@@ -693,7 +854,10 @@
    "who": [
     "s",
     "p"
-   ]
+   ],
+   "line_for_parents": "We ask for a birthday first. Under 13 can't join.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "report",
@@ -704,7 +868,10 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "Your teen can report or block from any conversation. Reports go to the Prova team.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "noads",
@@ -717,12 +884,15 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "Their practice isn't used to sell anything.",
+   "in_5002": true,
+   "on_main_dec14": true
   },
   {
    "id": "delete",
    "group": "Private and safe",
-   "name": "Yours to delete",
+   "name": "Delete everything",
    "line": "Delete your account, recordings included, inside the app.",
    "who": [
     "o",
@@ -730,7 +900,10 @@
     "s",
     "t",
     "p"
-   ]
+   ],
+   "line_for_parents": "The account and its recordings can be deleted inside the app.",
+   "in_5002": true,
+   "on_main_dec14": true
   }
  ],
  "promises": {
@@ -768,7 +941,7 @@
    ]
   },
   "Preparing an audition": {
-   "promise": "Every excerpt, kept on its own.",
+   "promise": "Hear this week against last, excerpt by excerpt.",
    "problem": "You've worked through a long list for weeks and still can't tell which excerpts are ready.",
    "proof": [
     [
@@ -787,6 +960,7 @@
      "where"
     ]
    ],
+   "plain": "You're the one who listens and decides. Recordings are up to a minute each, so they fit a passage, not a full run.",
    "first": "Add your first excerpt, and mark it up.",
    "repeat": "Each excerpt has its own page, so I can hear Tuesday's take and then today's.",
    "lead_features": [
@@ -801,8 +975,8 @@
    ]
   },
   "With a teacher": {
-   "promise": "Carry the lesson home.",
-   "problem": "By Tuesday you've forgotten half of what your teacher said, so you play it through and hope.",
+   "promise": "What your teacher said, there when you practice.",
+   "problem": "A few days later you've forgotten half of what your teacher said, so you play it through and hope.",
    "proof": [
     [
      "What they said, still there",
@@ -820,6 +994,7 @@
      "comment"
     ]
    ],
+   "plain": "Your teacher needs Prova too. They can see your pieces, practice time and session notes, and hear only what you share.",
    "first": "Join with your teacher's class code.",
    "repeat": "My teacher's notes are right on my music, and I can send the bar I'm stuck on.",
    "lead_features": [
@@ -839,7 +1014,7 @@
    "proof": [
     [
      "The week, already filled in",
-     "Days, minutes and pieces for each student, as they practice.",
+     "Days, minutes and pieces for each student, whenever they practice with Prova.",
      "see"
     ],
     [
@@ -853,6 +1028,7 @@
      "assign"
     ]
    ],
+   "plain": "You see: days, minutes, pieces and the note they leave after practice, including practice from before they joined you. You don't see their private notes, and you hear only the recordings they share. For students 13 and up.",
    "first": "Share your class code with one student.",
    "repeat": "I open it before a lesson and already know what they practiced.",
    "lead_features": [
@@ -867,12 +1043,12 @@
    ]
   },
   "For parents": {
-   "promise": "Their teacher guides the practice.",
+   "promise": "Their teacher sets the practice, so you don't have to.",
    "problem": "Asking “Have you practiced?” starts another argument, and you can't tell what practice should look like.",
    "proof": [
     [
-     "It comes from the teacher",
-     "Your teen sees the teacher's notes, steps and minutes, not yours.",
+     "They know what to work on",
+     "The teacher's notes, steps and minutes are on your teen's own screen.",
      "week"
     ],
     [
@@ -887,7 +1063,7 @@
     ]
    ],
    "first": "Ask their teacher if they'd like to use Prova.",
-   "plain": "There's no parent account. Your teen has their own, and you can look at it together on their device.",
+   "plain": "There's no parent account. Your teen has their own, and you can look at it together on their device. They join a teacher by typing that teacher's class code. The teacher can write to them about a piece, sees their practice time, and hears only the recordings they share.",
    "repeat": "The teacher's notes are in there, so I don't have to be the one who asks.",
    "lead_features": [
     "lesson",
