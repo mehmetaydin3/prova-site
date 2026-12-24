@@ -452,3 +452,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .stories { grid-row: 3; }
   .step { scroll-margin-top: 300px; }
 }
+@media (max-width: 899px) {
+  .j-stage { height: auto; top: 56px; }
+  .stage[data-state] .scr { grid-template-rows: 26px minmax(0, 1fr); }
+}
