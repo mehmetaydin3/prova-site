@@ -211,7 +211,7 @@
 .film-on .staff .sl { translate: 0 calc(var(--dy) * var(--hp, 0) * 1px); }
 .film-on .staff .sl:not([style*="--k:2"]) { opacity: calc(1 - var(--hp, 0) * 1.4); }
 .film-on .staff .sl[style*="--k:2"] { stroke: rgba(170,160,255,calc(.22 + var(--hp, 0) * .5)); }
-.film-on .notes i { translate: -50% calc(-50% + (800 - var(--y)) * var(--hp, 0) * .1vh); }
+.film-on .notes i { translate: -50% calc(-50% + (920 - var(--y)) * var(--hp, 0) * .1vh); }
 
 /* The line through the chapters. */
 .thread { position: absolute; left: 0; right: 0; top: 0; height: 100%; width: 100%; z-index: -1; pointer-events: none; overflow: visible;
