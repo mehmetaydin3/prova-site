@@ -117,6 +117,7 @@
     ans.querySelectorAll('[data-rt]').forEach((el) => { el.textContent = fmt(v); });
     ans.style.setProperty('--ph', (v / 80).toFixed(4));
     ans.classList.toggle('hit042', Math.abs(v - 42) <= 2);
+    ans.style.setProperty('--u', clamp(v / 42).toFixed(3));
   };
   let raf = 0, touched = false;
   const stopScrub = () => { cancelAnimationFrame(raf); raf = 0; };
