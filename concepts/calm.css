@@ -36,6 +36,7 @@
 /* ---------- Chapters: one sentence, one picture ---------- */
 .c-chapters { padding: var(--gap) var(--side) 0; display: grid; gap: var(--gap); }
 .ch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; max-width: 1240px; margin: 0 auto; width: 100%; }
+.ch, .c-people, .c-all, .c-private, .c-close { scroll-margin-top: 88px; }
 .ch-line { margin: 0; font-size: var(--t-2); line-height: 1.08; letter-spacing: -.028em; font-weight: 700; max-width: 13ch; }
 @media (min-width: 900px) {
   .ch { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 80px; }
@@ -47,11 +48,11 @@
 /* 1. mark */
 .art-mark .paper { position: relative; padding: clamp(20px, 3vw, 40px); border-radius: 20px; background: var(--paper); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
 .art-mark .engraved { display: block; width: 100%; height: auto; }
-.art-mark .score { position: relative; }
-.art-mark .pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.art-mark .pen ellipse { fill: none; stroke: #E5484D; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
-.mo .art-mark:not(.in) .pen ellipse { stroke-dashoffset: 100; }
-.mo .art-mark .pen ellipse { transition: stroke-dashoffset 1.1s cubic-bezier(.6,.1,.2,1) .2s; }
+.art-mark .paper { color: var(--ink); }
+.art-mark .engraved { overflow: visible; fill: currentColor; }
+.art-mark .mark { fill: none; stroke: #E5484D; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.mo .art-mark:not(.in) .mark { stroke-dashoffset: 100; }
+.mo .art-mark .mark { transition: stroke-dashoffset 1.1s cubic-bezier(.6,.1,.2,1) .2s; }
 .art-mark .credit { margin: 14px 0 0; font-size: 13px; color: var(--text-3); }
 .art-mark .credit + .lbl { margin-top: 2px; }
 
