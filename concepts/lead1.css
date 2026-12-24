@@ -565,3 +565,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ver-b .bx-play { display: none; } }
 .ver-b .stage.lifted .sheet { filter: none; transform: none; } .ver-b .stage.lifted .tbar { opacity: 1; }
+.ver-b .stage:is([data-state="b-4"], [data-state="b-5"]) .sh-music { transform: scale(.64); transform-origin: 50% 0; }
+.ver-b .bx-take { bottom: 2cqi; } .ver-b .bx-k { font-size: 1.8cqi; }
+.ver-b .bx-cmt { font-size: 2.3cqi; max-width: 72%; } .ver-b .bx-cmt span { font-size: 1.5cqi; }
+.ver-b .bx-take .wv { height: 6.4cqi; }
