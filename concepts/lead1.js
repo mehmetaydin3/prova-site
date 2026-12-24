@@ -29,15 +29,15 @@
       let n = 0;
       cards.forEach((c) => { const on = c.dataset.on.split(' ').includes(s); if (on) c.style.setProperty('--ci', n++); c.classList.toggle('on', on); });
       stage.querySelectorAll('.wk .d').forEach((d) => [...d.children].forEach((i, k) => i.style.setProperty('--k', k)));
-      clearInterval(clockT);
-      const clk = stage.querySelector('.c-tools.on [data-clock]');
-      if (clk && mo) { let sec = 12 * 60 + 40; clockT = setInterval(() => { sec++; clk.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }, 1000); }
       if (s === 'solo-1' || s === 'b-1') scan();
       stopSound();
     };
     if (mo && wasParent !== isParent && state) { stage.classList.add('morph'); setTimeout(() => { apply(); setTimeout(() => stage.classList.remove('morph'), 60); }, 220); }
     else apply();
   };
+
+  const clk = stage.querySelector('[data-clock]');
+  if (clk && mo) { let sec = 14; clockT = setInterval(() => { sec++; clk.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000); }
 
   // ---------- Choosing who you are ----------
   const heroZone = () => (person === 'all' ? 'all-0' : `${person}-1`);
@@ -61,12 +61,21 @@
       observeSteps();
       setState(inHero ? heroZone() : (curStep() || heroZone()));
     };
+    if (opts.animate && mo) { stage.classList.remove('chosen'); void stage.offsetWidth; stage.classList.add('chosen'); setTimeout(() => stage.classList.remove('chosen'), 1100); }
+    const say = document.getElementById('ch-say'), btn = document.querySelector(`.ch[data-choose="${p}"]`);
+    if (say && btn) say.textContent = p === 'all' ? 'Pick one, and the page shows what Prova does for you.' : btn.dataset.say;
     if (mo && document.startViewTransition && opts.animate) document.startViewTransition(swap); else swap();
   };
   document.querySelectorAll('[data-choose]').forEach((b) => b.addEventListener('click', () => {
     setPerson(b.dataset.choose, { animate: true });
     if (b.closest('.also')) document.querySelector('.stories').scrollIntoView({ behavior: mo ? 'smooth' : 'auto', block: 'start' });
   }));
+  document.querySelectorAll('.ch[data-say]').forEach((b) => {
+    const say = document.getElementById('ch-say');
+    const show = () => { if (say) say.textContent = b.dataset.say; };
+    const back = () => { const cur = document.querySelector('.ch[aria-pressed="true"]'); if (say) say.textContent = cur && cur.dataset.choose !== 'all' ? cur.dataset.say : 'Pick one, and the page shows what Prova does for you.'; };
+    b.addEventListener('pointerenter', show); b.addEventListener('focus', show); b.addEventListener('pointerleave', back); b.addEventListener('blur', back);
+  });
   document.addEventListener('prova:for', (e) => { if (e.detail !== person) setPerson(e.detail, { animate: false }); });
   const sel = document.querySelector('[data-forbar]');
   if (sel) sel.addEventListener('change', () => setPerson(sel.value, { animate: true }));
@@ -100,6 +109,13 @@
   // The choice stays with them as they scroll
   const fb = document.querySelector('.forbar');
   if (fb && chooser) new IntersectionObserver(([e]) => { fb.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }, { threshold: 0 }).observe(chooser);
+
+  const line = () => {
+    const st = document.querySelector('.story:not([hidden]) .steps'); if (!st) return;
+    const r = st.getBoundingClientRect(), mid = innerHeight * .5;
+    st.style.setProperty('--sp', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+  };
+  addEventListener('scroll', line, { passive: true }); addEventListener('resize', line); line();
 
   // ---------- Takes: hear the first, then tonight's (an illustration, made in the page) ----------
   let ac, bus, voices = [], endT, playing = null, playingBtn = null;

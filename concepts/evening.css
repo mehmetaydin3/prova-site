@@ -110,6 +110,7 @@
 .chips button[aria-pressed="true"] { background: var(--text); color: var(--night); box-shadow: none; }
 @media (max-width: 699px) { .ev-bar { top: 60px; } .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .chips::-webkit-scrollbar { display: none; } .chips button { flex: none; } }
 .ev-label { color: var(--text-3); font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.ev-first[hidden] { display: none !important; }
 .ev-first { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; counter-reset: f; }
 .ev-first li { counter-increment: f; position: relative; display: grid; align-content: start; gap: 6px; min-height: 132px; padding: 18px 18px 18px; border-radius: 20px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--ft, #A890FA) 14%, rgba(244,242,250,.05)), rgba(244,242,250,.03)); box-shadow: inset 0 0 0 1px var(--hairline); }

@@ -155,7 +155,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Arrival (shared) ---------- */
 .mo .rise { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .mo .rise.in { opacity: 1; transform: none; }
-.mo .mask .ln { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.mo .mask .ln { overflow: hidden; padding-bottom: .26em; margin-bottom: -.26em; }
 .mo .mask .ln > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--slow); transition-delay: calc(var(--i, 0) * 110ms); }
 .mo .mask.in .ln > span { transform: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -177,3 +177,6 @@ ul { padding: 0; list-style: none; }
 .shot .device .screen > img, .shot .spot, .shot .lift, .shot .playhead, .shot .glare, .shot .beat, .shot .rec-pulse, .shot .device.iphone .screen::after { display: none !important; }
 .shot .device .screen { background: #FF00FF !important; box-shadow: none !important; }
 .shot .switch { display: none; }
+
+/* Gradient words keep their descenders (g, p, y) */
+.glow { padding-bottom: .24em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
