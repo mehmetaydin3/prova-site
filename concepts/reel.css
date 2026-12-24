@@ -259,7 +259,7 @@ html:not(.mo) .t-split { opacity: 0; } html:not(.mo) .poster[data-mode="apart"] 
 /* ---------- Value proposition page additions ---------- */
 /* A longer opening: two full sentences, sized to fit. */
 .hero .big.long { font-size: clamp(38px, min(6.2vw, 11.5vh), 118px); line-height: .98; }
-@media (max-width: 899px) { .hero .big.long { font-size: clamp(28px, 8.1vw, 60px); } }
+@media (max-width: 899px) { .hero .big.long { font-size: clamp(24px, 6.9vw, 60px); } }
 /* Unstuck: the take in this capture runs past a minute, longer than a recording can be, so those rows are softened. */
 .veil { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
   border-radius: 1.2cqi; background: rgba(36,34,38,.9); -webkit-backdrop-filter: blur(1.2cqi); backdrop-filter: blur(1.2cqi); pointer-events: none; }
@@ -317,4 +317,5 @@ html:not(.mo) .compare.sounding[data-playing="tonight"] .take[data-take="tonight
 .cmp-status { min-height: 0; color: var(--text-3); font-size: 13px; }
 .cmp-status:empty { display: none; }
 /* Phones: the concept switcher sits under the menu and scrolls away, so it never covers a caption. */
-@media (max-width: 899px) { .switch { position: absolute; top: 70px; bottom: auto; } }
+.switch { position: absolute; }
+@media (max-width: 899px) { .switch { top: 70px; bottom: auto; } }
