@@ -574,3 +574,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
 .bx-sent em { font-style: normal; font-weight: 600; font-size: .78em; color: #6B6780; opacity: 0; transition: opacity .5s 1.9s; }
 .ver-b .stage[data-state="b-6"] .bx-sent em { opacity: 1; }
 .ver-b .steps { padding-bottom: 32vh; }
+@media (max-width: 899px) {
+  .st-label { position: static !important; margin: 8px 0 0 !important; font-size: 10px; text-align: center; }
+  .hero1 { padding-top: 34px !important; }
+}
