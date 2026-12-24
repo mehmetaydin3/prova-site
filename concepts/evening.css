@@ -176,3 +176,12 @@
   .ver-a .hero .doors { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-score *, .pencil path, .everything li { animation: none !important; transition: none !important; } }
+
+/* Version A, round 3: the sentence carries the size; the word is small, with its plain name */
+.ver-a .poster .word { font-size: clamp(30px, 3.1vw, 50px) !important; letter-spacing: -.03em; margin: 0; }
+.ver-a .poster .plain { margin: 4px 0 6px; color: var(--text-3); font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.ver-a .cap h2 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.0; letter-spacing: -.035em; max-width: 14ch; }
+.ver-a .cap .lede-s { font-size: clamp(18px, 1.35vw, 21px); max-width: 34ch; }
+.ver-a .starts { max-width: 46ch; color: var(--text-2); font-size: 16px; }
+.ver-a .pdev .excerpt.in-reel { width: min(100%, 560px); margin-inline: auto; }
+@media (max-width: 899px) { .ver-a .cap h2 { font-size: 34px; } .ver-a .poster .word { font-size: 28px !important; } }
