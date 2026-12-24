@@ -599,3 +599,7 @@ html:not(.mo) .wvk rect.k { transform: none; fill: inherit; animation: none; }
   .j-stage .st-label { position: absolute !important; left: 0; right: 0; bottom: 8px; margin: 0 !important; }
   .hero1 { padding-top: 22px !important; }
 }
+@media (max-width: 899px) {
+  .j-stage { padding-bottom: 10px !important; padding-top: 84px !important; }
+  .j-stage .st-label { top: 62px; bottom: auto; }
+}
