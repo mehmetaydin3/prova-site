@@ -11,7 +11,7 @@
   const onScroll = () => {
     if (!nav) return;
     nav.classList.toggle('is-solid', scrollY > 8);
-    const ctaGone = heroCta && (heroCta.getBoundingClientRect().bottom < 0 || (mo && openP > .45));
+    const ctaGone = heroCta && (heroCta.getBoundingClientRect().bottom < 0 || (mo && openP > .38));
     nav.classList.toggle('show-cta', !!ctaGone);
     const y = nav.offsetHeight / 2;
     nav.classList.toggle('on-light', lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
@@ -21,10 +21,10 @@
     if (!mo || !open || getComputedStyle(stage).position !== 'sticky') return;
     const r = open.getBoundingClientRect(), span = r.height - innerHeight;
     const p = openP = cl(-r.top / span);
-    stage.style.setProperty('--z', (1 + 1.05 * ease(cl((p - .1) / .4))).toFixed(4));
-    stage.style.setProperty('--q', (1 - cl((p - .4) / .08)).toFixed(3));
-    stage.style.setProperty('--a', cl((p - .5) / .08).toFixed(3));
-    stage.style.setProperty('--n', ease(cl((p - .5) / .2)).toFixed(3));
+    stage.style.setProperty('--z', (1 + 1.05 * ease(cl((p - .06) / .34))).toFixed(4));
+    stage.style.setProperty('--q', (1 - cl((p - .36) / .06)).toFixed(3));
+    stage.style.setProperty('--a', cl((p - .44) / .06).toFixed(3));
+    stage.style.setProperty('--n', ease(cl((p - .44) / .18)).toFixed(3));
     // place the note where the 0:42 mark sits on the screen
     const pr = phone.getBoundingClientRect(), dr = dev.getBoundingClientRect();
     const pad = parseFloat(getComputedStyle(dev).paddingTop) || 0;

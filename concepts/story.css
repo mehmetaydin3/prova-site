@@ -59,7 +59,7 @@
   .o-phone { width: 30rem; }
 }
 /* with motion: the stage holds still while the scroll drives the camera */
-.mo .s-open { height: 240svh; }
+.mo .s-open { height: 300svh; }
 .mo .stage { position: sticky; top: 0; height: 100svh; }
 .mo .o-q { opacity: var(--q); transform: translateY(calc((1 - var(--q)) * -1rem)); visibility: visible; }
 .mo .o-a { display: block; grid-area: 1 / 1; align-self: start; opacity: var(--a); transform: translateY(calc((1 - var(--a)) * 1rem)); }
@@ -79,7 +79,7 @@
 }
 
 /* ---------- Scenes: always finished on screen, motion only adds ---------- */
-.s-scene { padding: var(--gap) var(--pad) calc(var(--gap) * .5); display: grid; gap: clamp(1.75rem, 4vh, 3rem); justify-items: center; }
+.s-scene { padding: calc(var(--gap) * .55) var(--pad) calc(var(--gap) * .45); display: grid; gap: clamp(1.75rem, 4vh, 3rem); justify-items: center; }
 .s-scene .cap { justify-self: center; text-align: center; }
 .cap { margin: 0; font-size: var(--t-2); line-height: 1.02; letter-spacing: -.035em; font-weight: 750; color: var(--text); }
 .grad { background: linear-gradient(95deg, #8FA0FF 0%, #C9A6F5 45%, #FDBA6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em; }
@@ -89,11 +89,11 @@
 .mo .s-scene:not(.in) .snip { --in: 0; }
 
 /* ---------- The ending: first take against tonight ---------- */
-.s-end { position: relative; isolation: isolate; padding: calc(var(--gap) * .8) var(--pad) var(--gap); display: grid; justify-items: center; gap: clamp(2.5rem, 6vh, 4rem); text-align: center; overflow: hidden; }
+.s-end { position: relative; isolation: isolate; padding: calc(var(--gap) * .8) var(--pad) calc(var(--gap) * .7); display: grid; justify-items: center; gap: clamp(2.5rem, 6vh, 4rem); text-align: center; overflow: hidden; }
 .s-end::before { content: ""; position: absolute; inset: 20% -10% -30%; z-index: -1; background: radial-gradient(45% 55% at 30% 60%, rgba(143,160,255,.22), transparent 70%), radial-gradient(45% 55% at 72% 70%, rgba(253,186,107,.24), transparent 70%); }
 .s-end h2 { margin: 0; font-size: clamp(3rem, calc(2rem + 5vw), 7.5rem); line-height: .98; letter-spacing: -.045em; font-weight: 750; max-width: 12ch; }
 .takes { list-style: none; margin: 0; padding: 0; width: min(100%, 60rem); display: grid; gap: 1.25rem; }
-.take { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2rem); padding: clamp(1rem, 2.4vw, 1.5rem); border-radius: 1.75rem; background: rgba(244,242,250,.05); box-shadow: inset 0 0 0 1px rgba(244,242,250,.12); text-align: left; }
+.take { position: relative; display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2rem); padding: clamp(1rem, 2.4vw, 1.5rem); border-radius: 1.75rem; background: rgba(244,242,250,.05); box-shadow: inset 0 0 0 1px rgba(244,242,250,.12); text-align: left; }
 .t-tonight { background: linear-gradient(100deg, rgba(143,160,255,.14), rgba(253,186,107,.16)); box-shadow: inset 0 0 0 1px rgba(253,186,107,.35), 0 30px 90px -30px rgba(253,186,107,.45); }
 .t-play { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 1rem; align-items: center; justify-items: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
 .t-play .pi, .t-play .si { grid-row: 1 / span 2; width: 3.75rem; height: 3.75rem; padding: 1rem; box-sizing: border-box; border-radius: 50%; background: #F4F2FA; color: #15141B; }
@@ -112,7 +112,7 @@
 
 /* ---------- Who it's for: four people, in the open ---------- */
 .s-who { padding-top: var(--gap); padding-bottom: var(--gap); }
-.why { margin: 0 0 var(--gap); font-size: var(--t-2); line-height: 1.05; letter-spacing: -.035em; font-weight: 750; color: var(--ink); }
+.why { margin: 0 0 calc(var(--gap) * .6); font-size: var(--t-2); line-height: 1.05; letter-spacing: -.035em; font-weight: 750; color: var(--ink); }
 .why span { color: var(--ink-2); }
 .who-h { margin: 0 0 clamp(2rem, 5vh, 3.5rem); font-size: var(--t-3); font-weight: 700; color: var(--ink-2); }
 .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
@@ -120,7 +120,7 @@
 .pp-h { margin: 0; display: flex; align-items: center; gap: .6rem; font-size: 1.0625rem; font-weight: 700; color: var(--ink-2); }
 .pp-h .ic { color: var(--violet); }
 .pp-l { margin: 0 0 1rem; font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 750; color: var(--ink); }
-.frame { aspect-ratio: 5 / 4; display: grid; place-items: center; padding: clamp(1.25rem, 3vw, 2.5rem); box-sizing: border-box; border-radius: 28px; background: radial-gradient(120% 90% at 20% 0%, #ECE9FB 0%, #F1ECF6 45%, #F6EEE4 100%); box-shadow: inset 0 0 0 1px rgba(21,20,27,.05); }
+.frame { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: clamp(1.25rem, 3vw, 2.5rem); box-sizing: border-box; border-radius: 28px; background: radial-gradient(120% 90% at 20% 0%, #ECE9FB 0%, #F1ECF6 45%, #F6EEE4 100%); box-shadow: inset 0 0 0 1px rgba(21,20,27,.05); }
 .frame .pp-s { width: 100%; max-height: 100%; }
 .frame .pp-s img { max-height: 100%; object-fit: contain; }
 .lightsec .frame .snip { box-shadow: 0 24px 50px -24px rgba(30,24,60,.38), 0 0 0 1px rgba(21,20,27,.06); }
