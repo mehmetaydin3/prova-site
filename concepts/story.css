@@ -72,7 +72,7 @@
   .s-open .kick { font-size: 1.35rem; }
   .dev { --ph: min(52svh, 34rem); }
   .mo .stage { align-content: start; }
-  .mo .dev { --ph: min(calc(100svh - 24.5rem), 34rem); }
+  .mo .dev { --ph: min(calc(100svh - 26.5rem), 34rem); }
   .s-open .devices { font-size: 1rem; }
   .o-a { font-size: clamp(1.9rem, 8vw, 2.6rem); }
 }
