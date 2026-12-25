@@ -138,3 +138,17 @@ h1, h2, p, figure { margin: 0; }
   .pc-d2note2 { width: 88vw; right: 6vw; top: 58%; }
   .byline2 { top: 74%; font-size: 17px; }
 }
+/* ---- round 3 ---- */
+.big1 { font-size: 8.6vw; top: 13vh; }
+.d1 .f0-copy { max-width: 52vw; }
+.g-send { font-size: 15.5vw; top: 16vh; line-height: .88; }
+.p-c { --h: 90vh; left: 60vw; top: 6vh; }
+.byline { font-size: clamp(22px, 1.9vw, 32px); }
+.c-coral .g-know { font-size: 10.2vw; }
+.c-coral .tk-d1 { bottom: 12vh; }
+.c-coral .tk-d1 .now .tk-b { background: linear-gradient(135deg, #8FA0FF, #FDAA46); color: #15141B; }
+.c-amber .g-hear { font-size: 8.4vw; top: 9vh; line-height: .92; }
+.c-amber .g-hear span { opacity: 1; }
+.p-today { --h: 96vh; right: 7vw; top: 9vh; transform: rotate(-6deg); }
+.close1 { bottom: 9vh; }
+@media (max-width: 700px) { .g-send { font-size: 24vw; } .p-c { --h: 54vh; left: 30vw; top: 40vh; } }
