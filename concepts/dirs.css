@@ -171,3 +171,14 @@ h1, h2, p, figure { margin: 0; }
 .close2 .btn { min-height: 56px; padding: 0 28px; font-size: 18px; }
 @media (max-width: 700px) { .s-morning .clk-n { font-size: 32vw; } }
 .p-d2s { right: 3.5vw; } .s-morning .clk-n { font-size: 18.5vw; }
+@media (max-width: 700px) {
+  .big1 { font-size: 13.4vw; top: 10vh; }
+  .d1 #f0 .p-r { --h: 50vh; right: 50%; margin-right: calc(-1 * var(--h) * .23 - var(--h) * .016); top: 33vh; transform: rotate(4deg); }
+  .d1 .promise { font-size: 21px; }
+  .c-lav .g-042 { font-size: 78vw; top: 47%; }
+  .c-lav .l-ans { font-size: 15vw; top: 10vh; }
+  .c-lav .pc-ans { width: 94vw; top: 56%; }
+  .c-lav .byline { top: 71%; left: 7vw; }
+  .p-d2 { --h: 44vh; right: 8vw; top: calc(10vh + 41vw); }
+  .s-dusk .d2-copy .hl { font-size: 34px; }
+}
