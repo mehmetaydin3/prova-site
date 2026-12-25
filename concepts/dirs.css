@@ -182,3 +182,9 @@ h1, h2, p, figure { margin: 0; }
   .p-d2 { --h: 44vh; right: 8vw; top: calc(10vh + 41vw); }
   .s-dusk .d2-copy .hl { font-size: 34px; }
 }
+@media (max-width: 700px) {
+  .d2 .hl-low { top: auto; bottom: 7vh; font-size: 40px; }
+  .s-dawn .stack { width: 86vw; right: 7vw; top: 50%; gap: 14px; }
+  .s-dawn .pc-morning { transform: rotate(-2deg); }
+  .s-dawn .pc-d2note { transform: rotate(1.5deg); }
+}
