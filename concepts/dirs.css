@@ -152,3 +152,9 @@ h1, h2, p, figure { margin: 0; }
 .p-today { --h: 96vh; right: 7vw; top: 9vh; transform: rotate(-6deg); }
 .close1 { bottom: 9vh; }
 @media (max-width: 700px) { .g-send { font-size: 24vw; } .p-c { --h: 54vh; left: 30vw; top: 40vh; } }
+.s-dusk .clk-n { font-size: 23vw; } .s-dusk .day { top: calc(12vh + 19.5vw); }
+.p-d2s { --h: 88vh; right: 8vw; top: 7vh; transform: rotate(-4deg); }
+.byline3 { justify-self: end; margin-top: 6px; font-size: clamp(20px, 1.6vw, 28px); font-weight: 750; letter-spacing: -.02em; }
+.byline3::before { content: ""; display: inline-block; width: 2.2em; height: 3px; margin: 0 .6em .3em 0; background: currentColor; vertical-align: middle; }
+.s-dawn .stack { top: 52%; }
+@media (max-width: 700px) { .p-d2s { --h: 40vh; right: 10vw; top: calc(10vh + 44vw); } .s-dusk .clk-n { font-size: 40vw; } }
