@@ -24,11 +24,11 @@ h1, h2, p, figure { margin: 0; }
 /* ================= Direction 1: colour posters ================= */
 .d1 .giant { position: absolute; z-index: 1; font-weight: 850; letter-spacing: -.048em; line-height: .8; white-space: nowrap; }
 .c-blue { background: #2A48F7; } .c-indigo { background: #473CDD; } .c-lav { background: #A890FA; color: #15141B; } .c-coral { background: #FD7267; } .c-amber { background: #FDAA46; color: #15141B; }
-.d1 .f0-copy { position: absolute; z-index: 3; left: 5vw; top: 15vh; max-width: 58vw; display: grid; gap: 22px; }
+.d1 .f0-copy { position: absolute; z-index: 3; left: 5vw; bottom: 9vh; max-width: 58vw; display: grid; gap: 22px; }
 .d1 .promise { font-size: clamp(26px, 2.7vw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -.025em; }
 .d1 .meta { font-size: clamp(15px, 1.1vw, 18px); opacity: .85; } .d1 .meta b { font-weight: 750; }
-.g-stuck { font-size: 27.5vw; left: -1.4vw; bottom: -4.6vw; }
-.p-r { --h: 86vh; right: 4.5vw; top: 8vh; transform: rotate(5deg); }
+.g-stuck { font-size: 22.5vw; left: 3.4vw; top: 9vh; }
+.p-r { --h: 88vh; right: 5vw; top: 7vh; transform: rotate(5deg); }
 .g-send { font-size: 25vw; left: 4vw; top: 6vh; line-height: .8; }
 .p-c { --h: 92vh; left: 56vw; top: 5vh; transform: rotate(-5deg); }
 .g-042 { font-size: 56vw; left: 50%; top: 52%; transform: translate(-50%, -50%); color: #8F72F2; letter-spacing: -.07em; }
@@ -82,11 +82,11 @@ h1, h2, p, figure { margin: 0; }
 @media (max-width: 700px) {
   .f { min-height: 0; }
   .top { padding: 18px 6vw; } .btn { min-height: 40px; padding: 0 16px; font-size: 15px; }
-  .d1 .f0-copy { top: 11vh; max-width: none; right: 6vw; left: 6vw; gap: 12px; }
+  .d1 .f0-copy { top: auto; bottom: 5vh; max-width: none; right: 6vw; left: 6vw; gap: 12px; }
   .d1 .promise { font-size: 25px; }
   .d1 .meta { font-size: 14px; }
-  .g-stuck { font-size: 46vw; bottom: -4vw; left: -3vw; z-index: 3; }
-  .p-r { --h: 56vh; right: 10vw; top: 31vh; transform: rotate(5deg); }
+  .g-stuck { font-size: 31vw; top: 9vh; left: 5vw; }
+  .p-r { --h: 46vh; right: 14vw; top: 27vh; transform: rotate(5deg); }
   .g-042 { font-size: 62vw; top: 40%; }
   .l-ans { top: 9vh; font-size: 52px; }
   .pc-ans { width: 92vw; top: 52%; transform: translate(-50%, -50%) rotate(-3deg); }
