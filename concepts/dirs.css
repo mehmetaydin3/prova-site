@@ -170,3 +170,4 @@ h1, h2, p, figure { margin: 0; }
 .close2 p { font-size: clamp(24px, 2.3vw, 40px); font-weight: 800; letter-spacing: -.035em; }
 .close2 .btn { min-height: 56px; padding: 0 28px; font-size: 18px; }
 @media (max-width: 700px) { .s-morning .clk-n { font-size: 32vw; } }
+.p-d2s { right: 3.5vw; } .s-morning .clk-n { font-size: 18.5vw; }
