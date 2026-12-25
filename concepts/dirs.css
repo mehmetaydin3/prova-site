@@ -163,3 +163,10 @@ h1, h2, p, figure { margin: 0; }
 .cta2 { top: calc(12vh + 23vw); }
 @media (max-width: 700px) { .clk-n, .s-dusk .clk-n, .s-morning .clk-n { font-size: 38vw; } .day, .s-dusk .day, .s-morning .day { top: calc(10vh + 31vw); } }
 .p-today { --h: 104vh; right: 9vw; top: 49vh; transform: rotate(-3deg); }
+.s-morning .clk-n { font-size: 19.5vw; } .s-morning .day { top: calc(12vh + 16.5vw); }
+.byline3 { color: #1A1530; }
+.tk-d2 { top: 44%; }
+.close2 { position: absolute; z-index: 4; right: 6vw; top: calc(44% + 150px); width: min(46vw, 760px); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.close2 p { font-size: clamp(24px, 2.3vw, 40px); font-weight: 800; letter-spacing: -.035em; }
+.close2 .btn { min-height: 56px; padding: 0 28px; font-size: 18px; }
+@media (max-width: 700px) { .s-morning .clk-n { font-size: 32vw; } }
