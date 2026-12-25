@@ -24,11 +24,11 @@ h1, h2, p, figure { margin: 0; }
 /* ================= Direction 1: colour posters ================= */
 .d1 .giant { position: absolute; z-index: 1; font-weight: 850; letter-spacing: -.065em; line-height: .8; white-space: nowrap; }
 .c-blue { background: #2A48F7; } .c-indigo { background: #473CDD; } .c-lav { background: #A890FA; color: #15141B; } .c-coral { background: #FD7267; } .c-amber { background: #FDAA46; color: #15141B; }
-.d1 .f0-copy { position: absolute; z-index: 3; left: 5vw; top: 15vh; max-width: 46vw; display: grid; gap: 22px; }
+.d1 .f0-copy { position: absolute; z-index: 3; left: 5vw; top: 15vh; max-width: 58vw; display: grid; gap: 22px; }
 .d1 .promise { font-size: clamp(26px, 2.7vw, 44px); line-height: 1.12; font-weight: 700; letter-spacing: -.025em; }
 .d1 .meta { font-size: clamp(15px, 1.1vw, 18px); opacity: .85; } .d1 .meta b { font-weight: 750; }
-.g-stuck { font-size: 33vw; left: -1.8vw; bottom: -5.2vw; }
-.p-r { --h: 88vh; right: 7vw; top: 7vh; transform: rotate(4deg); }
+.g-stuck { font-size: 27.5vw; left: -1.4vw; bottom: -4.6vw; }
+.p-r { --h: 86vh; right: 4.5vw; top: 8vh; transform: rotate(5deg); }
 .g-send { font-size: 30vw; left: 3.5vw; top: 4vh; line-height: .76; }
 .p-c { --h: 92vh; left: 56vw; top: 5vh; transform: rotate(-5deg); }
 .g-042 { font-size: 46vw; left: 50%; top: 52%; transform: translate(-50%, -50%); color: #8F72F2; letter-spacing: -.07em; }
