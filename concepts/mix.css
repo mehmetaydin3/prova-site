@@ -281,3 +281,4 @@ html:has(body.mix) { scroll-padding-top: 0; }
 .mix .why-l { text-wrap: balance; }
 .mix .ln, .mix .open h1 { text-wrap: balance; }
 .mix .take.t-tonight .t-tag { color: rgba(255,255,255,.72); }
+@media (min-width: 1200px) { .mix .open h1 { font-size: min(6.5vw, 14svh); } }
