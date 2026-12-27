@@ -135,3 +135,5 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
   .p-early, .p-compose { width: min(100%, 38rem); }
   .ans { width: min(100%, 38rem); }
 }
+.c45 { background: #E3769E; }
+.p-week { width: min(100%, 36rem); transform: rotate(-2deg); }
