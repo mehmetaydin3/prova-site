@@ -269,3 +269,4 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
   .mix .c4 .t-n { font-size: min(26vw, 32svh); }
   .mix .c4 .art { align-self: end; }
 }
+@media (min-width: 1200px) { .mix .open .ph { right: -4vw; } }
