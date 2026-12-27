@@ -150,3 +150,14 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
   .mo .c4:not(.in) .t { transform: scale(.9); transform-origin: left top; }
   html:not(.mo) .mix .c4 .t { transform: none; }
 }
+/* Phone and tablet: pieces never slide over the words; Wednesday's clock sits in line; opening shows only the top of Today */
+@media (max-width: 820px) {
+  .mo .sc:not(.in) .art, html .mix .sc .art { transform: none !important; }
+  .c4 .t { position: static; transform: none !important; grid-row: 2; z-index: auto; }
+  .c4 .t-n { font-size: 34vw; line-height: .8; }
+  .c4 .day { grid-row: 3; }
+  .c4 .art { grid-row: 4; align-self: start; }
+  .mo .c4:not(.in) .t { transform: none; }
+  .open { overflow: hidden; }
+  .open .ph { --h: 76svh; margin-bottom: calc(var(--h) * -.6); }
+}
