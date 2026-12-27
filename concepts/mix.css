@@ -282,3 +282,20 @@ html:has(body.mix) { scroll-padding-top: 0; }
 .mix .ln, .mix .open h1 { text-wrap: balance; }
 .mix .take.t-tonight .t-tag { color: rgba(255,255,255,.72); }
 @media (min-width: 1200px) { .mix .open h1 { font-size: min(6.5vw, 14svh); } }
+
+/* ===== Round 4 ===== */
+.mix .c1 { background: #FD7267; color: #15141B; }
+.mix .c2 { background: #6E53EC; color: #fff; }
+.mix .c5 { background: #E3769E; color: #15141B; }
+.mix .c1 .res, .mix .c5 .res { background: rgba(21,20,27,.1); }
+.mix .c2 .res { background: rgba(255,255,255,.18); }
+.mix .pp, .mix .pp .pp-h, .mix .pp .pp-l, .mix .pp .pp-h .ic { color: inherit; }
+.mix .pp:nth-child(1), .mix .pp:nth-child(2) { color: #fff; }
+.mix .pp:nth-child(3), .mix .pp:nth-child(4) { color: #15141B; }
+.mix .pp .pp-h { opacity: 1; }
+.mix .compat .dv2 { display: inline-flex; gap: .35rem; }
+@media (max-width: 820px) {
+  .mix .c1 .t-n { font-size: 26vw; } .mix .c2 .t-n { font-size: 23.5vw; } .mix .c5 .t-n { font-size: 20.5vw; }
+  .mix .c4 .t-n { font-size: 40vw; }
+  .mix .why-l { font-size: clamp(2.3rem, 7.6vw, 4rem); max-width: 18ch; }
+}
