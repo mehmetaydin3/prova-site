@@ -128,3 +128,10 @@
 @media (prefers-reduced-motion: reduce) { .mix * { transition: none !important; animation: none !important; } }
 html:not(.mo) .mix .sc .t, html:not(.mo) .mix .sc .art { transform: none; }
 html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
+@media (min-width: 821px) {
+  .sc { height: 100svh; min-height: 640px; }
+  .art { max-height: calc(100svh - 10rem); }
+  .p-share { width: auto; height: min(72svh, 46rem); } .p-share img { height: 100%; width: auto; }
+  .p-early, .p-compose { width: min(100%, 38rem); }
+  .ans { width: min(100%, 38rem); }
+}
