@@ -140,3 +140,4 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
 }
 .c45 { background: #E3769E; }
 .p-week { width: min(100%, 36rem); transform: rotate(-2deg); }
+@media (min-width: 821px) { .open { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .open h1 { font-size: clamp(3rem, 6.6vw, 7.6rem); white-space: nowrap; } }
