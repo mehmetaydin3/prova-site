@@ -141,3 +141,12 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
 .c45 { background: #E3769E; }
 .p-week { width: min(100%, 36rem); transform: rotate(-2deg); }
 @media (min-width: 821px) { .open { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .open h1 { font-size: clamp(3rem, 6.6vw, 7.6rem); white-space: nowrap; } }
+/* Wednesday: the giant 0:42 sits clear above the pieces, so it reads whole */
+@media (min-width: 821px) {
+  .c4 .t { left: clamp(1.5rem, 5vw, 5rem); top: 12svh; transform: none; }
+  .c4 .t-n { font-size: clamp(8rem, 27vw, 26rem); line-height: .8; }
+  .c4 .art { align-self: end; margin-bottom: 4svh; }
+  .c4 .day { margin-top: 0; }
+  .mo .c4:not(.in) .t { transform: scale(.9); transform-origin: left top; }
+  html:not(.mo) .mix .c4 .t { transform: none; }
+}
