@@ -161,3 +161,5 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
   .open { overflow: hidden; }
   .open .ph { --h: 76svh; margin-bottom: calc(var(--h) * -.6); }
 }
+/* Opening phone: fade out below Start practicing, at every width */
+.open .ph { -webkit-mask-image: linear-gradient(#000 47%, transparent 50.5%); mask-image: linear-gradient(#000 47%, transparent 50.5%); }
