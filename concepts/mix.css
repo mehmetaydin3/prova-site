@@ -163,3 +163,50 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
 }
 /* Opening phone: fade out below Start practicing, at every width */
 .open .ph { -webkit-mask-image: linear-gradient(#000 47%, transparent 50.5%); mask-image: linear-gradient(#000 47%, transparent 50.5%); }
+
+/* ===== Round 2 desktop: posters, one screen each, a different composition per scene ===== */
+.t-slot { background: rgba(255,255,255,.16) !important; }
+.take.t-tonight .t-slot { background: rgba(255,255,255,.1) !important; }
+@media (min-width: 821px) {
+  /* Opening: huge promise, a large phone bleeding off the bottom and right */
+  .mix .sc.open { display: block; height: 100svh; min-height: 620px; padding: 0 var(--side); }
+  .mix .open .o-copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 3rem; box-sizing: border-box; }
+  .mix .open h1 { font-size: min(7vw, 14svh); line-height: .92; white-space: nowrap; }
+  .mix .open .sub { font-size: min(1.9vw, 3.6svh); max-width: 26ch; margin-top: min(3vw, 4.5svh); }
+  .mix .open .meta { margin-top: 1rem; }
+  .mix .open .ph { position: absolute; z-index: 1; right: -8vw; top: 22svh; --h: 150svh; margin: 0; }
+  /* Shared scene frame: fits one screen */
+  .mix .sc.c1, .mix .sc.c2, .mix .sc.c4, .mix .sc.c5 { height: 100svh; min-height: 620px; padding: min(7rem, 12svh) var(--side) min(3.5rem, 6svh); row-gap: 0; column-gap: clamp(2rem, 4vw, 4rem); }
+  .mix .sc .res { grid-area: res; margin: 0 0 min(1.5rem, 2.5svh) !important; }
+  .mix .sc .t { grid-area: t; } .mix .sc .day { grid-area: day; margin: min(1rem, 1.8svh) 0 0; }
+  .mix .sc .ln { grid-area: ln; margin: 0; } .mix .sc .art { grid-area: art; margin: 0; max-height: none; }
+  /* Sunday: clock top left, notes on the right, line at the foot */
+  .mix .sc.c1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr !important; grid-template-areas: "res art" "t art" "day art" "ln art"; }
+  .c1 .t-n { font-size: min(18vw, 34svh); }
+  .c1 .ln { align-self: end; font-size: min(5vw, 9svh); }
+  .c1 .p-early { width: min(42vw, 115svh); }
+  /* Tuesday: mirrored, the clock pushed right, the week on the left */
+  .mix .sc.c2 { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: auto auto auto 1fr !important; grid-template-areas: "art res" "art t" "art day" "art ln"; text-align: right; }
+  .c2 .res { justify-self: end; } .c2 .t { justify-content: flex-end; }
+  .c2 .t-n { font-size: min(21vw, 40svh); }
+  .c2 .ln { align-self: end; font-size: min(5vw, 9svh); }
+  .c2 .art { justify-self: start; } .c2 .p-week { width: min(30vw, 56svh); }
+  /* Wednesday: 0:42 fills the screen, the comment lands in the middle of it */
+  .mix .sc.c4 { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto !important; grid-template-areas: "res" "day" "art" "ln"; }
+  .mix .c4 .t { position: absolute; inset: 0; left: 0; top: 0; display: flex; align-items: center; justify-content: center; z-index: -1; transform: none; }
+  .mix .c4 .t-n { font-size: min(38vw, 74svh); line-height: .8; color: #7A5CEF; letter-spacing: -.07em; }
+  .mo .mix .c4:not(.in) .t, .mix.mo .c4:not(.in) .t { transform: scale(.92); transform-origin: center; }
+  .mix .c4 .day { margin-top: .5rem; }
+  .mix .c4 .art { align-self: center; justify-self: center; width: min(48vw, 90svh); }
+  .c4 .ln { font-size: min(4.4vw, 8svh); }
+  /* Thursday: the line is the headline, the takes on the right, the clock along the foot */
+  .mix .sc.c5 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto !important; grid-template-areas: "res art" "ln art" ". art" "day t"; }
+  .c5 .ln { align-self: start; font-size: min(7vw, 13svh); line-height: .92; }
+  .c5 .day { align-self: end; margin-bottom: .6em; }
+  .c5 .t { justify-self: end; align-self: end; } .c5 .t-n { font-size: min(14vw, 26svh); }
+  .c5 .art { align-self: center; } .c5 .takes { width: min(40vw, 80svh); }
+}
+@media (min-width: 821px) and (max-width: 1199px) {
+  .mix .open .ph { --h: 118svh; top: 41svh; right: -10vw; }
+  .mix .open h1 { font-size: min(6.6vw, 13svh); }
+}
