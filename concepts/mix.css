@@ -272,3 +272,8 @@ html:not(.mo) .mix .c4 .t { transform: translate(-50%, -54%); }
 @media (min-width: 1200px) { .mix .open .ph { right: -4vw; } }
 html:has(body.mix) { scroll-padding-top: 0; }
 .mix .sc, .mix .people-s { scroll-margin-top: 0; }
+@media (min-width: 821px) {
+  .mix .sc.c2 .res { justify-self: end; }
+  .mix .c2 .p-cheer { width: min(40vw, 90svh); }
+  .mix .c2 .art { align-self: end; }
+}
