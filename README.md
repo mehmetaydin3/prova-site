@@ -1,5 +1,23 @@
 # prova-site
 
+## Homepage (big type, December 2026)
+
+`index.html` with `assets/home/home.css` and `assets/home/home.js` is the live homepage. It follows the
+approved App Store art (Figma "Prova App Store templates", page "05 · Big type · build-out") and uses the
+same words as the App Store description, so the site and the store tell one story.
+
+- Each section is one idea: a big headline (last words in the signature gradient), one line of copy, one
+  whole device. Every device appears across the page; no device stands for one role.
+- Device screens are labelled placeholders. To drop in a final capture, put an `<img>` inside the
+  `.screen` of that device (it fills the screen) and remove the two placeholder labels.
+- Figtree (SIL Open Font License, `assets/fonts/Figtree-OFL.txt`) is self-hosted; no third-party requests.
+- `assets/home/og.png` is the 1200×630 share image.
+- The legal pages under `docs/` are separate and unchanged by the homepage.
+- `v10.css`, `v10.js` and the folders of earlier explorations are kept for reference; the homepage no
+  longer loads them.
+
+## Earlier notes
+
 The selected Direction A website is implemented in `index.html`, `site.css`,
 `site.js`, and the existing mapped `shared/tokens.css`. No JavaScript dependencies.
 Original A, B and C remain preserved in `prototypes/`.

@@ -1,0 +1,120 @@
+/* Concept A · One take. One device follows the whole story: it changes from iPad to iPhone and back
+   as the chapters turn, the camera lights the part of the real screen that matters, and that part lifts out toward you. */
+@property --tone { syntax: "<color>"; inherits: true; initial-value: #6377FB; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; isolation: isolate; display: grid; gap: clamp(36px, 5vw, 64px); align-items: center;
+  width: min(100%, calc(1560px + 2 * var(--gutter))); margin-inline: auto; min-height: 100svh;
+  padding: clamp(104px, 14vh, 150px) var(--gutter) clamp(48px, 8vh, 96px); }
+.hero::before { content: ""; position: absolute; inset: -10% -20% 0 30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 45% at 60% 45%, rgba(99,119,251,.30), transparent 70%), radial-gradient(35% 35% at 80% 75%, rgba(248,175,211,.18), transparent 70%);
+  filter: blur(10px); }
+.mo .hero::before { animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-4%, 3%) scale(1.08); } }
+.hero-copy { display: grid; gap: 26px; }
+.hero .big { font-size: clamp(48px, min(5.9vw, 12.5vh), 136px); }
+@media (min-width: 1000px) { .hero .big .ln { white-space: nowrap; } }
+.pair { position: relative; justify-self: end; width: min(100%, calc((100svh - 190px) * 1.333 / .9)); padding: 0 0 8% 15%; }
+.pair .p-back { --w: 100%; --tone: #6377FB; }
+.pair .p-front { --w: 27%; --tone: #F8AFD3; position: absolute; left: 0; bottom: 0; }
+.pair .device { translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px); }
+.pair .p-back { --d: -10; } .pair .p-front { --d: 22; }
+.pair { scale: calc(1 - var(--out, 0) * .07); opacity: calc(1 - var(--out, 0) * .7); }
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.mo .pair .p-back { animation: swing 1.6s var(--slow) .15s both; }
+.mo .pair .p-front { animation: pop 1.3s var(--spring) .75s both; }
+.mo .pair .glare { animation: sweep 2.4s var(--ease) 1.7s both; }
+@keyframes swing { from { opacity: 0; transform: perspective(1600px) translateX(10%) rotateY(-24deg) rotateX(10deg) scale(.92); } }
+@keyframes pop { from { opacity: 0; transform: translateY(40%) rotate(-8deg) scale(.9); } }
+@keyframes sweep { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+
+/* ---------- Story ---------- */
+.story { position: relative; }
+.stage { position: relative; }
+.rail, .cam { display: none; }
+
+/* Without the film (phones, reduced motion): one chapter after another, each with its own device. */
+.ch { display: grid; gap: 32px; align-items: center; width: min(100%, calc(var(--max) + 2 * var(--gutter))); margin-inline: auto; padding: clamp(72px, 12vh, 140px) var(--gutter); }
+.ch .copy { display: grid; gap: 22px; }
+.ch .big { font-size: clamp(48px, 8vw, 128px); }
+.ch .still { display: flex; justify-content: center; }
+.ch .still .iphone { --w: min(64vw, 330px); }
+.ch .still .ipad-l { --w: min(100%, 760px); }
+.ch .still .spot { --dim: 0; --ring: 0; }
+.ch .still.in .spot { --dim: .45; --ring: 1; }
+.ch .still.in .lift { opacity: 1; transform: translate(var(--lx, 0), var(--ly, 0)) scale(var(--ls, 1.2)); transition-delay: .5s; }
+@media (min-width: 900px) { .ch { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100svh; } .ch .still .iphone { --w: min(30vw, 360px, calc(76svh * 760 / 1652)); } }
+
+/* ---------- The film (desktop with motion) ---------- */
+.film-on .story { height: calc(var(--n) * 105svh + 60svh); }
+.film-on .stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 200px minmax(0, 4.4fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 56px); align-items: center; width: min(100%, calc(1640px + 2 * var(--gutter))); margin-inline: auto; padding: 92px var(--gutter) 40px; }
+.film-on .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(38% 52% at 70% 52%, color-mix(in srgb, var(--tone) 34%, transparent), transparent 72%); transition: --tone 1s var(--ease); }
+.rail { list-style: none; margin: 0; padding: 0; }
+.film-on .rail { display: grid; gap: 2px; align-self: center; grid-column: 1; grid-row: 1; }
+.rail .grp { margin: 18px 0 6px 12px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.rail .grp:first-child { margin-top: 0; }
+.rail button { position: relative; display: block; width: 100%; min-height: 40px; padding: 8px 12px 10px; border: 0; border-radius: 12px; background: none;
+  color: var(--text-3); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: color .3s, background-color .3s; }
+.rail button span { font-variant-numeric: tabular-nums; opacity: .7; margin-right: 6px; }
+.rail button:hover { color: var(--text); }
+.rail button .fill { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.rail button .fill::after { content: ""; position: absolute; inset: 0; background: var(--tone); transform-origin: left; transform: scaleX(var(--k, 0)); }
+.rail button[aria-current="step"] { color: var(--text); background: rgba(244,242,250,.06); }
+
+.film-on .ch { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 0; min-height: 0; display: block; pointer-events: none; }
+.film-on .ch.is-on { pointer-events: auto; }
+.film-on .ch .still { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.film-on .ch .copy { gap: 26px; }
+.film-on .ch .big { font-size: clamp(48px, min(5.6vw, 11.5vh), 124px); }
+html.film-on .ch .mask .ln > span { transform: translateY(105%); transition: transform .9s var(--slow); }
+html.film-on .ch.is-on .mask .ln > span { transform: none; transition-delay: calc(var(--i, 0) * 90ms + 120ms); }
+html.film-on .ch.is-past .mask .ln > span { transform: translateY(-105%); }
+html.film-on .ch .mask .ln:nth-child(2) > span { --i: 1; }
+.film-on .ch .kicker, .film-on .ch .lede { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.film-on .ch.is-on .kicker { opacity: 1; transform: none; transition-delay: .05s; }
+.film-on .ch.is-on .lede { opacity: 1; transform: none; transition-delay: .35s; }
+.film-on .ch .kicker { color: var(--tone); }
+
+.film-on .cam { display: grid; place-items: center; grid-column: 3; grid-row: 1; height: 100%; min-height: 0; }
+.rig { perspective: 1900px; }
+.morph { position: relative; width: var(--mw); height: var(--mh); --bez: var(--mb); container-type: normal;
+  transition: width 1s var(--slow), height 1s var(--slow);
+  transform: rotateY(calc((var(--p, .5) - .5) * -9deg + var(--mx, 0) * 4deg)) rotateX(calc(var(--my, 0) * -3deg)) scale(calc(.97 + var(--p, 0) * .05));
+  transform-style: preserve-3d; }
+.morph .body { aspect-ratio: auto; width: 100%; height: 100%; padding: var(--mb); border-radius: var(--mr); transition: border-radius 1s var(--slow), padding 1s var(--slow); }
+.morph .screen { border-radius: calc(var(--mr) - var(--mb)); transition: border-radius 1s var(--slow); }
+.morph .screen > img { opacity: 0; transition: opacity .55s var(--ease); }
+.morph .screen > img.on { opacity: 1; transition-delay: .25s; }
+.morph .screen::after { content: ""; position: absolute; z-index: 3; left: 50%; top: calc(var(--mw) * .026); width: calc(var(--mw) * .28); height: calc(var(--mw) * .08);
+  transform: translateX(-50%); border-radius: 99px; background: #050408; transition: opacity .4s; opacity: 0; }
+.morph[data-dev="iphone"] .screen::after { opacity: 1; transition-delay: .6s; }
+.morph .spot { border-radius: calc(var(--mw) * .02); }
+.morph .lift { border-radius: calc(var(--mw) * .02); }
+.morph .lift.on { transition-delay: .1s; }
+
+/* Small live touches on the real screens */
+.rec-pulse, .beat, .playhead { position: absolute; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.rec-pulse { left: 50%; top: 90.5%; width: 19%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; box-shadow: 0 0 0 0 rgba(253,114,103,.7); }
+.beat { left: 17%; top: 66%; width: 12%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(circle, rgba(253,170,70,.9) 0 34%, rgba(253,170,70,0) 70%); }
+.playhead { left: calc(3% + var(--ph, 0) * 33.2%); top: 18.5%; height: 53.5%; width: 2px; background: #F8AFD3; box-shadow: 0 0 18px 2px rgba(248,175,211,.8); }
+.playhead::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; border-radius: 50%; translate: -50% 0; background: #F8AFD3; }
+.mo [data-key="record"] .rec-pulse, .mo .still .rec-pulse { opacity: 1; animation: ring 1.6s var(--ease) infinite; }
+.mo [data-key="tempo"] .beat, .mo .still .beat { opacity: 1; animation: beat 2.667s steps(1) infinite, thump .667s var(--ease) infinite; }
+[data-key="answered"] .playhead, .still .playhead { opacity: 1; }
+.still .playhead { --ph: 1; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(253,114,103,.75); } 100% { box-shadow: 0 0 0 22px rgba(253,114,103,0); } }
+@keyframes beat { 0% { left: 17%; } 25% { left: 39%; } 50% { left: 61%; } 75% { left: 84%; } }
+@keyframes thump { 0% { scale: 1.25; } 60% { scale: .85; } 100% { scale: .85; } }
+
+/* ---------- Everyone ---------- */
+.everyone .inner { width: min(100%, calc(var(--max) + 2 * var(--gutter))); margin-inline: auto; padding: clamp(96px, 14vh, 180px) var(--gutter); display: grid; gap: 24px; }
+.lineup { display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 2.4vw, 40px); margin-top: clamp(28px, 4vw, 56px); }
+.lineup .iphone { --w: 21%; --tone: #6377FB; } .lineup .ipad-l { --w: 52%; --tone: #A890FA; } .lineup .duo-closed { --w: 23%; --tone: #FDAA46; }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.roles li { padding: 10px 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hairline); color: var(--text-2); font-weight: 600; font-size: 15px; }
+.roles li::before { content: "✓ "; color: var(--c3); }
+@media (max-width: 899px) { .lineup { flex-wrap: wrap; } .lineup .ipad-l { --w: 100%; order: -1; } .lineup .iphone, .lineup .duo-closed { --w: 42%; } }
+.film-on .ch .big .ln { white-space: nowrap; }
+.morph { --edge: 5px; }

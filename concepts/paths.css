@@ -1,0 +1,62 @@
+/* Concept B · Your path. The visitor says how they play, and the page answers with that path.
+   The pictures are close-ups of the real screens, lifted out and floating at different depths. Whole devices appear once, together. */
+.hero { position: relative; isolation: isolate; display: grid; gap: clamp(36px, 5vw, 64px); align-items: center;
+  width: min(100%, calc(1560px + 2 * var(--gutter))); margin-inline: auto; min-height: 100svh; padding: clamp(104px, 14vh, 150px) var(--gutter) clamp(48px, 8vh, 96px); }
+.hero-copy { display: grid; gap: 26px; position: relative; z-index: 2; }
+.hero .big { font-size: clamp(48px, min(5.9vw, 12.5vh), 136px); }
+@media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .hero .big .ln { white-space: nowrap; } }
+
+.collage { position: relative; height: min(72svh, 720px); min-height: 420px; }
+.collage::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(168,144,250,.32), transparent), radial-gradient(40% 40% at 80% 80%, rgba(253,114,103,.2), transparent); filter: blur(30px); }
+.float { position: absolute; translate: calc(var(--mx, 0) * var(--d) * -.6px) calc(var(--sy, 0) * var(--d) * 1px + var(--my, 0) * var(--d) * -.6px); }
+.float.c1 { --tone: #F8AFD3; width: 66%; right: 0; top: 4%; z-index: 4; }
+.float.c2 { --tone: #FDAA46; width: 42%; left: 0; top: 24%; z-index: 3; }
+.float.c3 { --tone: #6377FB; width: 50%; right: 4%; top: 49%; z-index: 5; }
+.float.c4 { --tone: #A890FA; width: 54%; left: 6%; top: 69%; z-index: 2; }
+.float.c5 { --tone: #FD7267; width: 34%; right: 30%; top: 22%; z-index: 1; opacity: .8; }
+.mo .float { animation: in-float 1.4s var(--spring) both, bob 9s ease-in-out infinite alternate; animation-delay: calc(var(--n, 0) * 140ms + 300ms), calc(var(--n, 0) * -1.7s); }
+.mo .float .sheen { animation: sweep 2.6s var(--ease) both; animation-delay: calc(var(--n, 0) * 140ms + 1.4s); }
+.float.c1 { --n: 0; } .float.c2 { --n: 1; } .float.c3 { --n: 2; } .float.c4 { --n: 3; } .float.c5 { --n: 4; }
+@keyframes in-float { from { opacity: 0; transform: translateY(60px) rotate(var(--r0, -4deg)) scale(.86); } }
+@keyframes bob { to { transform: translateY(-10px) rotate(.6deg); } }
+@keyframes sweep { from { background-position: 130% 0; } to { background-position: -40% 0; } }
+@media (max-width: 999px) { .collage { height: 112vw; min-height: 0; } }
+
+/* ---------- Paths ---------- */
+.paths .inner { width: min(100%, calc(var(--max) + 2 * var(--gutter))); margin-inline: auto; padding: clamp(96px, 14vh, 170px) var(--gutter); }
+.tabs { position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px; margin: clamp(28px, 4vw, 48px) 0 clamp(40px, 6vw, 80px); padding: 6px; border-radius: 999px;
+  background: rgba(244,242,250,.06); box-shadow: inset 0 0 0 1px var(--hairline); }
+.tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px;
+  background: none; color: var(--text-2); font: inherit; font-size: 18px; font-weight: 650; cursor: pointer; transition: color .3s; }
+.tabs button[aria-selected="true"] { color: var(--night); }
+.tabs .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); }
+.tab-ink { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 999px; background: var(--text);
+  transform: translateX(var(--ix, 6px)); width: var(--iw, 0); transition: transform .6s var(--spring), width .6s var(--spring); }
+.value { max-width: 22ch; font-size: clamp(30px, 3.4vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; color: var(--text); }
+.value::first-line { color: var(--text); }
+.steps { list-style: none; padding: 0; margin: clamp(40px, 6vw, 88px) 0 0; display: grid; gap: clamp(64px, 10vw, 140px); }
+.step { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .step { grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr); } .step:nth-child(even) .step-copy { order: 2; } }
+.step-copy { display: grid; gap: 14px; align-content: center; }
+.num { font-size: clamp(64px, 7vw, 120px); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--tone) 80%, white); }
+.step h3 { font-size: clamp(32px, 3.2vw, 52px); line-height: 1.02; letter-spacing: -.035em; }
+.step p { max-width: 34ch; color: var(--text-2); font-size: clamp(18px, 1vw + 12px, 22px); }
+.step .crop { --tone: inherit; justify-self: center; width: min(100%, calc(58svh * var(--ar))); }
+.also { margin-top: clamp(56px, 8vw, 100px); padding-top: 24px; border-top: 1px solid var(--hairline); color: var(--text-2); font-size: 18px; max-width: 70ch; }
+.mo .step .crop { clip-path: inset(14% 10% round 22px); transition: clip-path 1.2s var(--slow); }
+.mo .step .crop > img { scale: 1.12; transition: scale 1.6s var(--slow); }
+.mo .step .step-copy > * { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.mo .step.in .crop { clip-path: inset(0 round 22px); }
+.mo .step.in .crop > img { scale: 1; }
+.mo .step.in .crop .sheen { animation: sweep 2.4s var(--ease) .9s both; }
+.mo .step.in .step-copy > * { opacity: 1; transform: none; }
+.mo .step.in .step-copy > :nth-child(2) { transition-delay: .1s; } .mo .step.in .step-copy > :nth-child(3) { transition-delay: .2s; }
+.mo .panel .value { animation: up .8s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(20px); } }
+
+/* ---------- Every device ---------- */
+.everyone .inner { width: min(100%, calc(var(--max) + 2 * var(--gutter))); margin-inline: auto; padding: clamp(96px, 14vh, 180px) var(--gutter); display: grid; gap: 24px; }
+.lineup { display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 2.4vw, 40px); margin-top: clamp(28px, 4vw, 56px); }
+.lineup .iphone { --w: 21%; --tone: #6377FB; } .lineup .ipad-l { --w: 52%; --tone: #A890FA; } .lineup .duo-closed { --w: 23%; --tone: #FDAA46; }
+@media (max-width: 899px) { .lineup { flex-wrap: wrap; } .lineup .ipad-l { --w: 100%; order: -1; } .lineup .iphone, .lineup .duo-closed { --w: 42%; } }
